@@ -72,7 +72,7 @@ export default async function OrganizationsDashboardPage() {
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--accent-strong)]">Organizations</p>
           <h1 className="mt-2 text-3xl font-black sm:text-4xl">Organization dashboard</h1>
           <p className="mt-3 max-w-3xl text-base leading-7 text-[var(--muted)]">
-            Super Admin overview for multi-tenant GameDay OS data. Authentication and role-based access will plug into this organization layer later.
+            Super Admin overview for multi-tenant Townstand data. Authentication and role-based access will plug into this organization layer later.
           </p>
         </div>
         <div className="flex flex-col gap-2 sm:flex-row">

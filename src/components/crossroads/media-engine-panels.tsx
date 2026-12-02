@@ -21,10 +21,10 @@ export function MediaEngineOverview() {
       </section>
 
       <section className="rounded-lg border border-[var(--line)] bg-white p-5">
-        <p className="text-sm font-black uppercase tracking-[0.14em] text-[var(--accent-strong)]">GameDay Media Engine</p>
+        <p className="text-sm font-black uppercase tracking-[0.14em] text-[var(--accent-strong)]">Townstand Media Engine</p>
         <h2 className="mt-2 text-2xl font-black">Create media once, distribute it everywhere.</h2>
         <p className="mt-3 max-w-4xl text-sm font-bold leading-6 text-[var(--muted)]">
-          GameDay OS orchestrates mock camera feeds, normalized game state, score overlays, venue channels, and distribution endpoints. It does not replace GameChanger, Daktronics, camera vendors, OBS, streaming platforms, or signage systems.
+          Townstand orchestrates mock camera feeds, normalized game state, score overlays, venue channels, and distribution endpoints. It does not replace GameChanger, Daktronics, camera vendors, OBS, streaming platforms, or signage systems.
         </p>
       </section>
 

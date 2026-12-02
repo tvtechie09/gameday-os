@@ -158,7 +158,7 @@ export default function CrossroadsOperationsPage() {
         </div>
         {scoreboardFeedIssues.length > 0 ? (
           <p className="mt-4 rounded-lg bg-amber-50 p-3 text-sm font-black text-amber-950">
-            {scoreboardFeedIssues.length} scoreboard feed issue{scoreboardFeedIssues.length === 1 ? "" : "s"} need review. Manual GameDay OS score entry remains available.
+            {scoreboardFeedIssues.length} scoreboard feed issue{scoreboardFeedIssues.length === 1 ? "" : "s"} need review. Manual Townstand score entry remains available.
           </p>
         ) : null}
       </section>
@@ -187,7 +187,7 @@ export default function CrossroadsOperationsPage() {
       <section className="mt-8 rounded-lg border border-[var(--line)] bg-white p-5">
         <p className="text-sm font-bold uppercase tracking-[0.14em] text-[var(--accent-strong)]">Staff QR Maintenance Entry</p>
         <h2 className="mt-2 text-2xl font-black">Field, restroom, concession, and equipment request links</h2>
-        <p className="mt-3 text-sm font-bold leading-6 text-[var(--muted)]">These routes are GameDay Venue request intake links. External CMMS ticket creation is labeled as a future integration and is not live.</p>
+        <p className="mt-3 text-sm font-bold leading-6 text-[var(--muted)]">These routes are Townstand Venue request intake links. External CMMS ticket creation is labeled as a future integration and is not live.</p>
         <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {context.maintenanceQrEntries.slice(0, 9).map((entry) => (
             <Link className="rounded-lg bg-[var(--background)] p-3 text-sm font-bold hover:bg-[var(--accent-soft)]" href={entry.route} key={entry.id}>

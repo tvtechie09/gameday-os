@@ -27,7 +27,7 @@ import {
   type WeatherSnapshot,
 } from "@/lib/services/command-center-core";
 
-// GameDay Command Center — the venue's PRIMARY game-day operating screen.
+// Townstand Command Center — the venue's PRIMARY game-day operating screen.
 //
 // This is an assembly layer, not a new data store: it composes the Connected
 // Game Engine (game lifecycle + live score) with the signals we already own

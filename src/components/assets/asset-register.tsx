@@ -37,7 +37,7 @@ export function AssetRegister({ assets, locationLabels = {}, relatedMaintenance,
       <div className="rounded-lg border border-[var(--line)] bg-white p-5">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
           <div>
-            <p className="text-sm font-black uppercase tracking-[0.14em] text-[var(--accent-strong)]">GameDay Venue Assets</p>
+            <p className="text-sm font-black uppercase tracking-[0.14em] text-[var(--accent-strong)]">Townstand Venue Assets</p>
             <h2 className="mt-2 text-2xl font-black">{title}</h2>
             <p className="mt-2 max-w-3xl text-sm font-bold leading-6 text-[var(--muted)]">Lightweight register for venue infrastructure, field equipment, life-safety assets, concessions, signage, and future external asset systems.</p>
           </div>

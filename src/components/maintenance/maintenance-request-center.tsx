@@ -103,7 +103,7 @@ export function MaintenanceRequestCenter({
       <div className="rounded-lg border border-[var(--line)] bg-white p-5">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
           <div>
-            <p className="text-sm font-black uppercase tracking-[0.14em] text-[var(--accent-strong)]">GameDay Venue Maintenance</p>
+            <p className="text-sm font-black uppercase tracking-[0.14em] text-[var(--accent-strong)]">Townstand Venue Maintenance</p>
             <h2 className="mt-2 text-2xl font-black">{title}</h2>
             <p className="mt-2 max-w-3xl text-sm font-bold leading-6 text-[var(--muted)]">
               Lightweight venue request tracking for fields, POIs, restrooms, concessions, parking, and equipment endpoints.

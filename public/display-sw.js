@@ -1,4 +1,4 @@
-// GameDay OS display resilience worker. Scope: TV/display routes only.
+// Townstand display resilience worker. Scope: TV/display routes only.
 // Strategy: network-first with cache fallback for pages and data; cache-first
 // for immutable Next static assets. A display that reboots during a Wi-Fi
 // outage re-renders its last cached board instead of a browser error page.

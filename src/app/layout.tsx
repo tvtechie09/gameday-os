@@ -10,7 +10,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "GameDay OS",
+  title: "Townstand",
   description: "A venue-first operating system for sports fields.",
 };
 

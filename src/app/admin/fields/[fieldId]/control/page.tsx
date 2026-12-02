@@ -340,7 +340,7 @@ export default async function FieldControlCenterPage({ params, searchParams }: F
             <p className="text-xs font-black uppercase tracking-[0.16em] text-[var(--accent-strong)]">Scoreboard integration</p>
             <h2 className="mt-1 text-xl font-black">Field scoreboard profile</h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
-              GameDay OS is the manual source of truth until a future physical scoreboard bridge is configured.
+              Townstand is the manual source of truth until a future physical scoreboard bridge is configured.
             </p>
           </div>
           <Link href={scoreboardProfile ? `/admin/scoreboards/${scoreboardProfile.id}/edit` : "/admin/scoreboards/new"} className="inline-flex min-h-12 items-center justify-center rounded-lg bg-[var(--accent)] px-5 py-3 text-sm font-bold text-white">
@@ -381,7 +381,7 @@ export default async function FieldControlCenterPage({ params, searchParams }: F
           </div>
         ) : (
           <p className="mt-5 rounded-lg bg-[var(--background)] p-4 text-sm leading-6 text-[var(--muted)]">
-            Create or select a session to use the GameDay OS manual scoreboard.
+            Create or select a session to use the Townstand manual scoreboard.
           </p>
         )}
       </section>
@@ -392,7 +392,7 @@ export default async function FieldControlCenterPage({ params, searchParams }: F
             <p className="text-xs font-black uppercase tracking-[0.16em] text-[var(--accent-strong)]">Audio framework</p>
             <h2 className="mt-1 text-xl font-black">Field audio profile</h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
-              Audio profiles document speaker/PA readiness only. GameDay OS does not play, stream, or manage music files.
+              Audio profiles document speaker/PA readiness only. Townstand does not play, stream, or manage music files.
             </p>
           </div>
           <Link href={audioProfile ? `/admin/audio/${audioProfile.id}/edit` : "/admin/audio/new"} className="inline-flex min-h-12 items-center justify-center rounded-lg bg-[var(--accent)] px-5 py-3 text-sm font-bold text-white">

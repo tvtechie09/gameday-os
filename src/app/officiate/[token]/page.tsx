@@ -27,7 +27,7 @@ export default async function OfficiatePage({ params }: { params: Promise<{ toke
 
   return (
     <main className="mx-auto mt-16 max-w-md px-4">
-      <p className="text-xs font-black uppercase tracking-[0.16em] text-[var(--accent-strong)]">GameDay OS</p>
+      <p className="text-xs font-black uppercase tracking-[0.16em] text-[var(--accent-strong)]">Townstand</p>
       <h1 className="mt-2 text-2xl font-black">Officiating assignment</h1>
       <div className="mt-4 rounded-lg border border-[var(--line)] bg-white p-5">
         <p className="text-sm leading-7">

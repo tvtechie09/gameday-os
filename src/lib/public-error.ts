@@ -11,7 +11,7 @@ export function publicErrorMessage(error: unknown, fallback: string): string {
   if (!message) return fallback;
   if (SENSITIVE_ERROR_PATTERN.test(message)) {
     console.error("[public-error] " + fallback, error);
-    return fallback + " Please try again, or contact your GameDay OS administrator.";
+    return fallback + " Please try again, or contact your Townstand administrator.";
   }
   return message;
 }

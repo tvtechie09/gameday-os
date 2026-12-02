@@ -45,7 +45,7 @@ const appColumns: Array<{ key: AppColumn; label: string; required?: boolean }> =
   { key: "notes", label: "Notes" },
 ];
 
-const sampleCsv = `# Venue and field names must match existing GameDay OS records exactly.
+const sampleCsv = `# Venue and field names must match existing Townstand records exactly.
 Venue,Field,Session Title,Date,Time,Home Team,Away Team,Sport Type,Status,Primary Link Label,Primary Link URL,Secondary Link Label,Secondary Link URL,Notes
 Example Sports Complex,Field 1,Pool Play Game,2026-07-12,09:00 AM,Home Team,Away Team,baseball,scheduled,GameChanger,https://example.com/gamechanger,YouTube,https://example.com/stream,Bring chairs`;
 
@@ -332,7 +332,7 @@ export function ImportWizard({ fields, sessions, venues }: { fields: Field[]; se
         <h2 className="text-xl font-black">1. Upload CSV</h2>
         <div className="mt-4 grid gap-4">
           <input accept=".csv,text/csv" className="min-h-11 rounded-lg border border-[var(--line)] bg-[var(--panel)] p-3 text-sm font-semibold" onChange={handleFileChange} type="file" />
-          <a className="inline-flex min-h-10 w-fit items-center justify-center rounded-lg border border-[var(--line)] bg-white px-4 text-sm font-bold" download="gameday-os-session-import-sample.csv" href={`data:text/csv;charset=utf-8,${encodeURIComponent(sampleCsv)}`}>
+          <a className="inline-flex min-h-10 w-fit items-center justify-center rounded-lg border border-[var(--line)] bg-white px-4 text-sm font-bold" download="townstand-session-import-sample.csv" href={`data:text/csv;charset=utf-8,${encodeURIComponent(sampleCsv)}`}>
             Download sample CSV
           </a>
           {fileName ? <p className="text-sm font-semibold text-[var(--muted)]">Loaded {fileName}</p> : null}

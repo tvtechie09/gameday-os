@@ -31,7 +31,7 @@ export const crossroadsExecutiveKpis: ExecutiveKpi[] = [
   { label: "On-time start percentage", note: "Demo operations KPI", value: "87%" },
   { label: "Average delay", note: "Across delayed games", value: "14 min" },
   { label: "Weather delay minutes", note: "Simulated weather hold", value: "75" },
-  { label: "Maintenance opened/resolved/pending", note: "GameDay Venue demo requests", value: "4 / 1 / 3" },
+  { label: "Maintenance opened/resolved/pending", note: "Townstand Venue demo requests", value: "4 / 1 / 3" },
   { label: "Equipment issues", note: "Asset register demo items", value: "3" },
   { label: "Safety/incidents", note: "Placeholder, no incidents recorded", value: "0" },
   { label: "Upcoming events", note: "Next 14 days demo calendar", value: "5" },
@@ -39,7 +39,7 @@ export const crossroadsExecutiveKpis: ExecutiveKpi[] = [
 ];
 
 export const crossroadsAssets: VenueAsset[] = [
-  asset("asset-field-6-scoreboard", "field", "field-6", "scoreboard", "Field 6 Scoreboard", "Daktronics Placeholder", "Baseball Display Concept", "offline", "high", "Manual scoreboard remains available in GameDay OS."),
+  asset("asset-field-6-scoreboard", "field", "field-6", "scoreboard", "Field 6 Scoreboard", "Daktronics Placeholder", "Baseball Display Concept", "offline", "high", "Manual scoreboard remains available in Townstand."),
   asset("asset-field-6-speaker", "field", "field-6", "speaker", "Field 6 Horn Speaker", "Community Audio", "Horn-PA Demo", "degraded", "medium", "Future PA/audio integration target only."),
   asset("asset-field-6-camera", "field", "field-6", "camera_security", "Field 6 Security Camera", "Axis Placeholder", "Awareness Only", "online", "high", "Security camera awareness only; no live streaming feed is exposed."),
   asset("asset-field-4-lighting", "field", "field-4", "lighting", "Field 4 Lighting", "Musco Placeholder", "LED Field Bank", "maintenance_due", "high", "Lighting inspection due before championship evening slot."),
@@ -48,7 +48,7 @@ export const crossroadsAssets: VenueAsset[] = [
   asset("asset-restroom-fixtures", "poi", "restroom-south", "restroom_fixture", "South Restroom Fixtures", "Facility Standard", "Restroom Fixture Group", "maintenance_due", "medium", "Related to restroom supply and facilities checklist."),
   asset("asset-main-aed", "building", "main-building", "AED", "AED near Main Building", "Zoll Placeholder", "AED Plus", "online", "life_safety", "Life-safety asset shown for executive readiness."),
   asset("asset-batting-netting", "poi", "batting-cages-east", "netting", "Batting Cage Netting", "Sports Netting Co.", "Cage Net System", "degraded", "medium", "Inspect before next tournament weekend."),
-  asset("asset-digital-signage", "venue", "crossroads", "signage", "Digital / Physical Signage", "GameDay OS Placeholder", "Venue Signage Network", "unknown", "medium", "Future digital signage and sponsor placement opportunity."),
+  asset("asset-digital-signage", "venue", "crossroads", "signage", "Digital / Physical Signage", "Townstand Placeholder", "Venue Signage Network", "unknown", "medium", "Future digital signage and sponsor placement opportunity."),
 ];
 
 export const crossroadsUtilizationMetrics: UtilizationMetric[] = [
@@ -96,9 +96,9 @@ export const crossroadsGmPermissions = [
 ];
 
 export const crossroadsGmFutureItems: FutureVisionItem[] = [
-  future("External CMMS integration", "Sync GameDay Venue maintenance requests with an approved CMMS or work-order platform.", "venue operations", "future integration", true),
+  future("External CMMS integration", "Sync Townstand Venue maintenance requests with an approved CMMS or work-order platform.", "venue operations", "future integration", true),
   future("Municipal asset management integration", "Connect facility assets to Village or municipal asset systems where approved.", "integrations", "partner opportunity", true),
-  future("Work order sync", "Push request status and closeout notes between GameDay OS and external systems.", "venue operations", "future integration", true),
+  future("Work order sync", "Push request status and closeout notes between Townstand and external systems.", "venue operations", "future integration", true),
   future("Capital planning", "Use maintenance history and asset age to inform long-term capital planning.", "intelligence", "roadmap", false),
   future("Sponsorship management", "Package, track, and report venue sponsorship inventory across public pages and displays.", "revenue", "roadmap", false),
   future("Facility rental / reservation tools", "Expose rentable inventory such as batting cages, fields, hospitality spaces, and premium areas.", "revenue", "roadmap", false),
@@ -162,6 +162,6 @@ function future(
     status,
     title,
     valueToFamiliesTournaments: "Creates clearer, faster, or more premium game-day experiences when implemented.",
-    valueToVenue: "Extends GameDay OS from demo foundation into a measurable venue operating layer.",
+    valueToVenue: "Extends Townstand from demo foundation into a measurable venue operating layer.",
   };
 }

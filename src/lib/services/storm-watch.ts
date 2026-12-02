@@ -168,8 +168,8 @@ export async function executeStormResponse(
       if (!recipients.has(key)) recipients.set(key, official.officialPhone);
     }
     const smsBody = (severe
-      ? "GameDay OS: games at " + assessment.venueName + " are ON HOLD due to weather. Do not start play; watch for the all-clear."
-      : "GameDay OS: weather advisory for " + assessment.venueName + ". Possible delays — stay alert for updates.");
+      ? "Townstand: games at " + assessment.venueName + " are ON HOLD due to weather. Do not start play; watch for the all-clear."
+      : "Townstand: weather advisory for " + assessment.venueName + ". Possible delays — stay alert for updates.");
     for (const phone of recipients.values()) {
       const result = await sendSms(phone, smsBody);
       if (result.sent) umpiresTexted += 1;

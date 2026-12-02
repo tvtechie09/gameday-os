@@ -55,7 +55,7 @@ export function AiRecommendationsPanel({ compact = false, recommendations, title
       {visibleRecommendations.length === 0 ? (
         <div className="mt-5 rounded-lg border border-[var(--line)] bg-[var(--background)] p-4">
           <p className="text-sm font-black">No open suggestions right now.</p>
-          <p className="mt-1 text-sm leading-6 text-[var(--muted)]">GameDay OS did not find urgent operations, scheduling, sponsor, scoreboard, or system-health issues in the current context.</p>
+          <p className="mt-1 text-sm leading-6 text-[var(--muted)]">Townstand did not find urgent operations, scheduling, sponsor, scoreboard, or system-health issues in the current context.</p>
         </div>
       ) : (
         <div className={`mt-5 grid gap-3 ${compact ? "" : "xl:grid-cols-2"}`}>

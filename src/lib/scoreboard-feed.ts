@@ -283,7 +283,7 @@ export function getScoreboardProviderHealth(state: ScoreboardRawState): Scoreboa
       ? "Read-only scoreboard feed is fresh."
       : status === "stale"
         ? "Read-only scoreboard feed is stale. Confirm manual update path."
-        : "Scoreboard feed is offline. Manual GameDay OS entry remains available.",
+        : "Scoreboard feed is offline. Manual Townstand entry remains available.",
     providerId: "mock_daktronics_readonly",
     status,
   };

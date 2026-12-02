@@ -12,7 +12,7 @@ import {
 } from "@/lib/services/billing-core";
 
 // Billing IO. Records what an organization is charged and whether it's paid —
-// never processes payments. The plan + invoices are managed by GameDay staff
+// never processes payments. The plan + invoices are managed by Townstand staff
 // (platform.billing.manage); a venue GM sees their own organization's numbers
 // read-only. See docs/pricing-and-packaging.md.
 

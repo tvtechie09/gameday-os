@@ -7,7 +7,7 @@ import type { AudioProfile, Field, VenueAsset } from "@/lib/types";
 // "@/" alias does not resolve for VALUE imports (type imports are stripped).
 import { DEFAULT_VENUE_TIMEZONE } from "../venue-timezone.ts";
 
-// Pure core of the GameDay Command Center — mode resolution, delay math, field
+// Pure core of the Townstand Command Center — mode resolution, delay math, field
 // board, attention queue, and summary. Type-only imports keep this dependency-
 // free so it is unit-testable in isolation (mirrors the storm-assessment /
 // storm-watch split). All IO lives in command-center.ts.

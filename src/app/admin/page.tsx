@@ -50,7 +50,7 @@ export default async function AdminDashboard() {
   return (
     <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="rounded-2xl bg-[var(--black-soft)] p-6 text-white shadow-sm sm:p-8">
-        <p className="text-sm font-black uppercase tracking-[0.18em] text-emerald-200">GameDay OS</p>
+        <p className="text-sm font-black uppercase tracking-[0.18em] text-emerald-200">Townstand</p>
         <h1 className="mt-3 max-w-3xl text-3xl font-black leading-tight sm:text-5xl">What needs attention today?</h1>
         <p className="mt-4 max-w-2xl text-base font-semibold leading-7 text-white/75">
           Start with the next useful action. Setup, reports, and advanced tools stay available when you need them.

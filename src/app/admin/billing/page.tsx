@@ -51,7 +51,7 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
           <p className="text-xs font-black uppercase tracking-[0.18em] text-emerald-600">Billing</p>
           <h1 className="mt-1 text-2xl font-black text-[var(--foreground)] sm:text-3xl">{scope.organizationName ?? "Your organization"}</h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
-            Your GameDay plan and invoices. Billed by invoice / PO — GameDay does not process card payments.
+            Your Townstand plan and invoices. Billed by invoice / PO — Townstand does not process card payments.
           </p>
         </div>
         {manage && scope.organizations.length > 1 ? (
@@ -139,7 +139,7 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
         </div>
       </section>
 
-      {/* Management (GameDay staff only) */}
+      {/* Management (Townstand staff only) */}
       {manage ? (
         <section className="mt-8 grid gap-6 lg:grid-cols-2">
           <form action={setPlanAction} className="grid gap-3 rounded-xl border border-[var(--line)] bg-white p-5 shadow-sm">
@@ -175,7 +175,7 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
         </section>
       ) : (
         <p className="mt-8 rounded-xl border border-dashed border-[var(--line)] bg-[var(--panel)] p-4 text-sm font-semibold text-[var(--muted)]">
-          Questions about your plan or an invoice? Contact your GameDay account manager — they manage billing on your behalf.
+          Questions about your plan or an invoice? Contact your Townstand account manager — they manage billing on your behalf.
         </p>
       )}
     </div>

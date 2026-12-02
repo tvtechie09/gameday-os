@@ -1,4 +1,4 @@
-# GameDay OS
+# Townstand
 
 Venue-first operating system for sports fields, venue operations, QR-accessible field pages, scoreboards, sponsors, resources, alerts, and complex venue workflows.
 
@@ -6,9 +6,9 @@ Venue-first operating system for sports fields, venue operations, QR-accessible 
 
 The flagship demo venue is **Wintrust Crossroads Sports Complex** in New Lenox, IL.
 
-Positioning: **GameDay OS is the Connected Venue Operating System.**
+Positioning: **Townstand is the Connected Venue Operating System.**
 
-The demo is built on the long-term GameDay Venue hierarchy:
+The demo is built on the long-term Townstand Venue hierarchy:
 
 Organization -> Venue -> Zone -> Parent Field -> Field Layout -> Play Surface -> Session
 

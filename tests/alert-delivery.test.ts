@@ -20,5 +20,5 @@ test("buildAlertEmail prefixes urgency and weather", () => {
   assert.match(urgent.subject, /^\[URGENT\] Clear the fields — Crossroads$/);
   const weather = buildAlertEmail({ title: "Rain delay", message: "Games resume 3:30.", alertType: "weather", alertPriority: "normal" }, "Crossroads");
   assert.match(weather.subject, /^\[Weather\] /);
-  assert.match(weather.text, /via GameDay OS/);
+  assert.match(weather.text, /via Townstand/);
 });

@@ -10,7 +10,7 @@ import {
   shouldSkipAutomationRun,
 } from "../src/lib/automation-engine.ts";
 
-describe("GameDay OS Automation Engine foundation", () => {
+describe("Townstand Automation Engine foundation", () => {
   it("ships the required admin automation permissions", () => {
     assert.deepEqual([...automationPermissionKeys], [
       "automation.workflows.view",
@@ -96,6 +96,6 @@ describe("GameDay OS Automation Engine foundation", () => {
 
     const description = describeAutomationAction({ actionConfig: {}, actionType: "mark_fields_delayed" });
     assert.match(description, /Executed mark fields delayed action/);
-    assert.match(description, /GameDay OS automation engine/);
+    assert.match(description, /Townstand automation engine/);
   });
 });

@@ -20,7 +20,7 @@ export default async function DevLoginPage({
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-3xl flex-col justify-center px-4 py-12 sm:px-6">
       <div className="mb-8">
-        <p className="text-xs font-black uppercase tracking-[0.2em] text-emerald-600">GameDay OS · Non-production</p>
+        <p className="text-xs font-black uppercase tracking-[0.2em] text-emerald-600">Townstand · Non-production</p>
         <h1 className="mt-2 text-3xl font-black leading-tight text-[var(--foreground)]">Dev Login</h1>
         <p className="mt-2 max-w-xl text-sm leading-6 text-[var(--muted)]">
           Choose a demo user to sign in as. Each maps to a real seeded account with genuine role assignments, so

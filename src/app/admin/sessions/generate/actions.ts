@@ -13,7 +13,7 @@ export type DivisionOption = {
   teams: Array<{ teamSeasonId: string; name: string }>;
 };
 
-// League divisions from the shared GameDay Team snapshot — the org's team
+// League divisions from the shared Townstand Team snapshot — the org's team
 // structure feeding the venue's schedule generator (one org, both sides).
 export async function getTeamDivisions(): Promise<DivisionOption[]> {
   try {

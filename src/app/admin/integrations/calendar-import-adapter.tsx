@@ -399,7 +399,7 @@ export function CalendarImportAdapter({ fields, sessions, sources, venues }: Cal
             </label>
             <div className="rounded-lg bg-[var(--background)] p-4">
               <p className="text-sm font-bold">Import rules</p>
-              <p className="mt-1 text-sm leading-6 text-[var(--muted)]">Venue and field names must already exist in GameDay OS. Missing names are flagged for review and will not be created automatically.</p>
+              <p className="mt-1 text-sm leading-6 text-[var(--muted)]">Venue and field names must already exist in Townstand. Missing names are flagged for review and will not be created automatically.</p>
             </div>
           </div>
 

@@ -162,7 +162,7 @@ export function renderOverlayPreview({
   if (template.templateType === "no_overlay") {
     return {
       lines: ["Clean feed only"],
-      poweredBy: "Powered by GameDay OS",
+      poweredBy: "Powered by Townstand",
       templateId: template.id,
       title: template.name,
     };
@@ -181,7 +181,7 @@ export function renderOverlayPreview({
       `${gameState.inning} · ${gameState.status.toString().replaceAll("_", " ")}`,
       count,
     ],
-    poweredBy: "Powered by GameDay OS",
+    poweredBy: "Powered by Townstand",
     sponsorPlacement: template.supportsSponsor ? sponsorPlacement ?? null : null,
     templateId: template.id,
     title: template.name,
