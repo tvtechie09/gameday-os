@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 const navItems = [
@@ -65,12 +66,10 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-20 border-b border-[var(--line)] bg-white/95 backdrop-blur">
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 lg:px-8">
-        <Link href="/" className={`flex items-center gap-3 rounded-lg ${focusRing}`} aria-label="GameDay OS home" onClick={() => setOpen(false)}>
-          <span className="grid h-10 w-10 place-items-center rounded-lg bg-[var(--black-soft)] text-sm font-black text-white">
-            GD
-          </span>
+        <Link href="/" className={`flex items-center gap-3 rounded-lg ${focusRing}`} aria-label="Townstand Venue home" onClick={() => setOpen(false)}>
+          <Image src="/townstand-mark.svg" alt="" width={40} height={40} className="shrink-0" />
           <span>
-            <span className="block text-base font-extrabold leading-tight">GameDay OS</span>
+            <span className="block text-base font-extrabold leading-tight">Townstand Venue</span>
             <span className="block text-xs font-medium text-[var(--muted)]">Venue operations</span>
           </span>
         </Link>

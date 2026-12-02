@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   Activity,
@@ -56,6 +57,10 @@ export function AppShell({ navGroups, roleLabel, venueName, email, children }: R
     <div className="mx-auto grid w-full max-w-7xl min-w-0 gap-0 overflow-hidden lg:grid-cols-[280px_1fr]">
       <aside className="min-w-0 border-b border-[var(--line)] bg-[var(--black-soft)] text-white lg:min-h-[calc(100vh-73px)] lg:border-b-0 lg:border-r">
         <div className="min-w-0 px-4 py-5 sm:px-6 lg:sticky lg:top-[73px]">
+          <div className="mb-4 flex items-center gap-2 text-sm font-extrabold text-white">
+            <Image src="/townstand-mark.svg" alt="" width={32} height={32} className="shrink-0" />
+            Townstand Venue
+          </div>
           <p className="text-[10px] font-black uppercase tracking-[0.18em] text-white/45">Signed in as</p>
           <h2 className="mt-1 text-lg font-black leading-tight">{roleLabel}</h2>
           <p className="mt-0.5 truncate text-xs font-semibold text-white/55">{email}</p>

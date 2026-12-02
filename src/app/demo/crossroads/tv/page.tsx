@@ -248,7 +248,7 @@ export default async function CrossroadsTvPage({ searchParams }: CrossroadsTvPag
         </section>
 
         <footer className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5 text-sm font-black uppercase tracking-[0.16em] text-white/50">
-          <span>Powered by GameDay OS</span>
+          <span>Powered by Townstand Venue</span>
           <span>No scoreboard control commands are sent from this display</span>
         </footer>
       </section>

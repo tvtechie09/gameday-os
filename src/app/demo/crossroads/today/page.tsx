@@ -26,7 +26,7 @@ export default function CrossroadsTodayPage() {
             <Image alt={`${context.venue.name} map`} className="object-cover opacity-80" fill priority sizes="100vw" src={context.venue.heroImageUrl} unoptimized />
             <div className="absolute inset-0 bg-black/50" />
             <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-8">
-              <p className="text-sm font-black uppercase tracking-[0.22em] text-green-200">GameDay OS · Connected Venue Operating System</p>
+              <p className="text-sm font-black uppercase tracking-[0.22em] text-green-200">Townstand Venue · Connected Venue Operating System</p>
               <h1 className="mt-3 max-w-4xl text-4xl font-black tracking-normal sm:text-6xl">Welcome to Wintrust Crossroads</h1>
               <p className="mt-4 max-w-3xl text-lg font-semibold leading-8 text-white/85">
                 Today&apos;s live venue view for families, tournament directors, staff, and Village leadership.

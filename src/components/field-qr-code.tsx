@@ -2,7 +2,7 @@
 
 import { QRCodeSVG } from "qrcode.react";
 
-export function FieldQrCode({ title = "GameDay OS public link QR code", value, size = 128 }: { title?: string; value: string; size?: number }) {
+export function FieldQrCode({ title = "Townstand Venue public link QR code", value, size = 128 }: { title?: string; value: string; size?: number }) {
   return (
     <QRCodeSVG
       value={value}
