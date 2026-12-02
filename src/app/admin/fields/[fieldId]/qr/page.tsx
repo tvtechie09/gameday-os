@@ -54,7 +54,7 @@ export default async function FieldQrPage({ params }: FieldQrPageProps) {
           <div className="mx-auto grid h-16 w-16 place-items-center rounded-lg bg-[var(--black-soft)] text-xl font-black text-white">
             GD
           </div>
-          <p className="mt-4 text-sm font-bold uppercase tracking-[0.18em] text-[var(--accent-strong)]">GameDay OS</p>
+          <p className="mt-4 text-sm font-bold uppercase tracking-[0.18em] text-[var(--accent-strong)]">Townstand Venue</p>
 
           {errorMessage ? (
             <div className="mt-8 rounded-lg border border-red-200 bg-red-50 p-5 text-left">
@@ -87,7 +87,7 @@ export default async function FieldQrPage({ params }: FieldQrPageProps) {
         </div>
 
         <footer className="mt-10 border-t border-[var(--line)] pt-5 text-sm font-bold text-[var(--muted)]">
-          Powered by GameDay OS
+          Powered by Townstand Venue
         </footer>
       </div>
     </section>
