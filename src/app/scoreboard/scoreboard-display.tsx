@@ -102,7 +102,7 @@ export function ScoreboardDisplay({
       <section className={`mx-auto flex min-h-screen w-full flex-col justify-between gap-4 ${fullscreen ? "max-w-none p-3 sm:p-4 lg:p-5" : `max-w-[1800px] p-4 sm:p-6 lg:p-8 ${compact ? "xl:max-w-6xl" : ""}`}`}>
         <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
-            <p className={`text-sm font-black uppercase tracking-[0.22em] ${mutedClass}`}>{payload.venue?.name ?? "GameDay OS"}</p>
+            <p className={`text-sm font-black uppercase tracking-[0.22em] ${mutedClass}`}>{payload.venue?.name ?? "Townstand"}</p>
             <h1 className="mt-1 text-3xl font-black leading-none sm:text-5xl lg:text-6xl">{payload.field?.name ?? "Field unavailable"}</h1>
             {session ? <p className={`mt-2 text-lg font-bold sm:text-2xl ${mutedClass}`}>{session.title} · {formatTime(session.startTime)}</p> : null}
             {session?.isDemo ? (
@@ -157,7 +157,7 @@ export function ScoreboardDisplay({
           )}
           <div className={`text-xs font-bold uppercase tracking-[0.16em] ${mutedClass}`}>
             {errorMessage ? <p>{errorMessage}</p> : null}
-            <p>Updated {formatTime(lastUpdatedAt)} · GameDay OS</p>
+            <p>Updated {formatTime(lastUpdatedAt)} · Townstand</p>
           </div>
         </footer>
       </section>

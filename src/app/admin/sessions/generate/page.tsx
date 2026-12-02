@@ -28,14 +28,14 @@ export default async function ScheduleGeneratorPage() {
       <p className="text-xs font-black uppercase tracking-[0.16em] text-[var(--accent-strong)]">Schedule &amp; Games</p>
       <h1 className="mt-2 text-3xl font-black sm:text-4xl">Generate a league schedule</h1>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
-        Round-robin for house leagues: every team plays every team, balanced home/away, spread across your fields and dates. Load teams straight from a GameDay Team division and the games arrive linked — standings and family calendars follow automatically.
+        Round-robin for house leagues: every team plays every team, balanced home/away, spread across your fields and dates. Load teams straight from a Townstand Team division and the games arrive linked — standings and family calendars follow automatically.
       </p>
       <section className="mt-6 grid gap-4 sm:grid-cols-2">
         <div className="rounded-lg border-2 border-[var(--accent)] bg-white p-5">
           <p className="text-xs font-black uppercase tracking-[0.14em] text-[var(--accent-strong)]">Option 1 — built in</p>
           <h2 className="mt-1 text-lg font-black">Build the schedule here</h2>
           <p className="mt-1 text-sm leading-6 text-[var(--muted)]">
-            Use the round-robin generator below. Games arrive linked to your GameDay Team divisions,
+            Use the round-robin generator below. Games arrive linked to your Townstand Team divisions,
             so standings and family calendars update automatically.
           </p>
         </div>

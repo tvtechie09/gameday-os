@@ -102,7 +102,7 @@ export async function listGamesByFieldAndDate(fieldId: string, date?: string, ti
     .map(toGameRecord);
 }
 
-// "Team" at the platform layer = a verified GameDay Team season link.
+// "Team" at the platform layer = a verified Townstand Team season link.
 export async function listGamesByTeamSeason(gdtTeamSeasonId: string): Promise<GameRecord[]> {
   const sessions = await getSessions();
   return sessions

@@ -1,6 +1,6 @@
 // Onboarding a new customer (pure core, dependency-free).
 //
-// Our motion is sales-led: a GM says yes, then GameDay staff stand the venue up.
+// Our motion is sales-led: a GM says yes, then Townstand staff stand the venue up.
 // There is deliberately NO public self-serve signup — that would let anyone create
 // an organization, which is abuse surface we don't need (see
 // docs/pricing-and-packaging.md: venue pays, we hand-invoice founding venues).

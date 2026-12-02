@@ -160,7 +160,7 @@ const DEMO_CAMPAIGN_NAME = "Weekend Sponsor Package — Saturday";
 
 export async function refreshDemoDay(ctx: AccessContext | null): Promise<DemoRefreshResult> {
   if (!isPlatformAdmin(ctx) && !canManagePlatform(ctx)) {
-    throw new Error("Only GameDay platform staff can refresh the demo day.");
+    throw new Error("Only Townstand platform staff can refresh the demo day.");
   }
   const supabase = getSupabaseAdminClient();
 

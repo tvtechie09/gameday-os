@@ -52,7 +52,7 @@ export default async function CrossroadsStaffPage({ searchParams }: StaffPagePro
         <section className="mt-6 rounded-lg border border-red-200 bg-red-50 p-5">
           <p className="text-sm font-black uppercase tracking-[0.14em] text-red-900">Restricted</p>
           <h2 className="mt-2 text-2xl font-black text-red-950">Staff Mode is hidden from parent/family roles</h2>
-          <p className="mt-3 text-sm font-bold leading-6 text-red-900">This demo enforces role-aware visibility in the staff experience. Production access will use the GameDay Identity permission model server-side.</p>
+          <p className="mt-3 text-sm font-bold leading-6 text-red-900">This demo enforces role-aware visibility in the staff experience. Production access will use the Townstand Identity permission model server-side.</p>
         </section>
       ) : (
         <>

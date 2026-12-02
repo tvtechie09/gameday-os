@@ -69,7 +69,7 @@ export default async function DaktronicsIntegrationPage() {
           <div>
             <h1 className="text-3xl font-black tracking-tight sm:text-4xl">Daktronics Scoreboard Read Integration</h1>
             <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-[var(--muted)]">
-              Receive Daktronics All Sport-style readings from a local venue adapter and normalize them into GameDay OS dashboards, overlays, and automation hooks. This phase is read-only and never sends physical scoreboard control commands.
+              Receive Daktronics All Sport-style readings from a local venue adapter and normalize them into Townstand dashboards, overlays, and automation hooks. This phase is read-only and never sends physical scoreboard control commands.
             </p>
           </div>
           <span className="inline-flex min-h-11 items-center rounded-lg bg-emerald-50 px-3 py-2 text-sm font-black text-emerald-800 ring-1 ring-emerald-100">Read-only safe</span>

@@ -102,7 +102,7 @@ export function ScoreboardForm({ fields, profile, resources, venues }: Scoreboar
         </label>
         <label className="grid gap-2">
           <span className="text-sm font-bold">Model</span>
-          <input className="min-h-12 rounded-lg border border-[var(--line)] bg-white px-3 text-base" defaultValue={profile?.model ?? ""} disabled={isSaving} name="model" placeholder="GameDay OS" />
+          <input className="min-h-12 rounded-lg border border-[var(--line)] bg-white px-3 text-base" defaultValue={profile?.model ?? ""} disabled={isSaving} name="model" placeholder="Townstand" />
         </label>
       </div>
 

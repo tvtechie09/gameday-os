@@ -9,7 +9,7 @@ import {
   maskCredential,
 } from "../src/lib/integration-framework.ts";
 
-describe("GameDay OS Integration Framework", () => {
+describe("Townstand Integration Framework", () => {
   it("registers Weather as an existing working provider", () => {
     const weather = getIntegrationProvider("weather");
     assert.ok(weather);

@@ -115,9 +115,9 @@ function fieldRow(planned: PlannedField, orgId: string, venueId: string, input: 
 }
 
 export async function provisionVenue(input: ProvisionInput, ctx: AccessContext | null): Promise<ProvisionResult> {
-  // Only GameDay staff may create a customer. There is no self-serve signup.
+  // Only Townstand staff may create a customer. There is no self-serve signup.
   if (!isPlatformAdmin(ctx) && !canManagePlatform(ctx)) {
-    throw new Error("Only GameDay platform staff can onboard a venue.");
+    throw new Error("Only Townstand platform staff can onboard a venue.");
   }
   const check = validateProvisionInput(input);
   if (!check.ok) throw new Error(check.error);
@@ -390,7 +390,7 @@ export type DemoTenant = {
 
 export async function listDemoTenants(ctx: AccessContext | null): Promise<DemoTenant[]> {
   if (!isPlatformAdmin(ctx) && !canManagePlatform(ctx)) {
-    throw new Error("Only GameDay platform staff can view demo tenants.");
+    throw new Error("Only Townstand platform staff can view demo tenants.");
   }
   const supabase = getSupabaseAdminClient();
   const { data: orgs, error } = await supabase
@@ -428,7 +428,7 @@ export async function listDemoTenants(ctx: AccessContext | null): Promise<DemoTe
 // would be one bad form post away from deleting a paying customer.
 export async function teardownDemoTenant(organizationId: string, ctx: AccessContext | null): Promise<void> {
   if (!isPlatformAdmin(ctx) && !canManagePlatform(ctx)) {
-    throw new Error("Only GameDay platform staff can tear down a demo.");
+    throw new Error("Only Townstand platform staff can tear down a demo.");
   }
   const supabase = getSupabaseAdminClient();
 

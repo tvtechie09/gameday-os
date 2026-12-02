@@ -77,7 +77,7 @@ export default async function SponsorFulfillmentReportPage({ searchParams }: { s
 
       <div className="mt-6 hidden print:block">
         <h1 className="text-2xl font-black">Sponsor Fulfillment Report</h1>
-        <p className="text-sm text-[var(--muted)]">{RANGE_LABELS[range]} · Generated {generatedAt} · GameDay OS</p>
+        <p className="text-sm text-[var(--muted)]">{RANGE_LABELS[range]} · Generated {generatedAt} · Townstand</p>
       </div>
 
       {errorMessage ? (

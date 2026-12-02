@@ -112,7 +112,7 @@ export function canManageBilling(ctx: AccessContext | null): boolean {
   return isPlatformAdmin(ctx) || hasPermission(ctx, "platform.billing.manage");
 }
 
-// Billing belongs to the ACCOUNT HOLDER, not day-to-day field ops. GameDay staff
+// Billing belongs to the ACCOUNT HOLDER, not day-to-day field ops. Townstand staff
 // MANAGE it; an organization-scoped owner may VIEW their own org's plan/invoices
 // read-only. A venue-scoped GM/director is deliberately excluded (their fixture
 // says "no billing") — billing is an org concern, not a per-venue one.

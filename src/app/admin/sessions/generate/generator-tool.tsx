@@ -51,7 +51,7 @@ export function ScheduleGeneratorTool({ fields, divisions }: { fields: Array<{ i
         <h2 className="text-lg font-black">1. Teams</h2>
         {divisions.length ? (
           <div className="mt-2 flex flex-wrap items-center gap-2">
-            <span className="text-sm font-bold text-[var(--muted)]">Load from a GameDay Team division:</span>
+            <span className="text-sm font-bold text-[var(--muted)]">Load from a Townstand Team division:</span>
             {divisions.map((division) => (
               <button key={division.id} type="button" className="rounded-lg border border-[var(--line)] px-3 py-2 text-sm font-bold hover:border-[var(--accent)]" onClick={() => loadDivision(division.id)}>
                 {division.name} ({division.teams.length})

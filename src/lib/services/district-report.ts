@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { getSupabaseAdminClient } from "@/lib/supabase/server";
 
-// Combined district view: league structure from the shared GameDay Team
+// Combined district view: league structure from the shared Townstand Team
 // snapshot plus venue operations counts — one report for the park-district
 // director who runs both sides.
 

@@ -161,7 +161,7 @@ export function VenueDisplayBoard({
               <Image alt="" className="h-16 w-16 rounded-xl bg-white object-contain p-2 sm:h-20 sm:w-20" height={80} src={logoUrl} unoptimized width={80} />
             ) : null}
             <div className="min-w-0">
-              <p className={`text-sm font-black uppercase tracking-[0.22em] ${mutedClass}`}>{payload.organization?.name ?? "GameDay OS"}</p>
+              <p className={`text-sm font-black uppercase tracking-[0.22em] ${mutedClass}`}>{payload.organization?.name ?? "Townstand"}</p>
               <h1 className="mt-1 text-4xl font-black leading-none sm:text-6xl lg:text-7xl">{venueName}</h1>
             </div>
           </div>
@@ -287,7 +287,7 @@ export function VenueDisplayBoard({
         <footer className={`flex flex-col gap-2 text-xs font-black uppercase tracking-[0.16em] sm:flex-row sm:items-center sm:justify-between ${mutedClass}`}>
           <p>{errorMessage ?? "Live venue display"}</p>
           <p className={staleMinutes >= 2 ? "rounded-md bg-amber-500/90 px-2 py-1 text-black" : undefined}>
-            {staleMinutes >= 2 ? `Last updated ${staleMinutes} min ago — showing saved schedule` : `Updated ${formatTime(lastUpdatedAt)}`} · Powered by GameDay OS
+            {staleMinutes >= 2 ? `Last updated ${staleMinutes} min ago — showing saved schedule` : `Updated ${formatTime(lastUpdatedAt)}`} · Powered by Townstand
           </p>
         </footer>
       </section>

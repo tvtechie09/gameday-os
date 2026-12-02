@@ -48,7 +48,7 @@ describe("GameDay Media Engine foundation", () => {
     assert.equal(state.balls, 2);
     assert(preview.lines.some((line) => line.includes("Illinois Celtics")));
     assert(preview.lines.some((line) => line.includes("Count 2-1")));
-    assert.equal(preview.poweredBy, "Powered by GameDay OS");
+    assert.equal(preview.poweredBy, "Powered by Townstand");
   });
 
   it("channels route to endpoints and TV dashboard can render a media channel", () => {

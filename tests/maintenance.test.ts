@@ -8,7 +8,7 @@ import {
   updateMaintenanceStatus,
 } from "../src/lib/maintenance.ts";
 
-describe("GameDay Venue maintenance model", () => {
+describe("Townstand Venue maintenance model", () => {
   it("creates local maintenance requests without external ticketing side effects", () => {
     const request = createMaintenanceRequest({
       category: "field",

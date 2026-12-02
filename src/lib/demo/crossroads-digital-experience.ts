@@ -18,7 +18,7 @@ export const crossroadsDisplayEndpoints: DisplayEndpoint[] = [
   endpoint("display-main-concourse-1", "Main Concourse Display", "hallway", "main-concourse", "digital_signage", "online", "playlist-crossroads-tv", "Wayfinding, schedule, and emergency override surface."),
   endpoint("display-restroom-hallway-poster", "Restroom / Hallway Poster QR", "hallway", "infra-concourse-hallway", "kiosk", "unknown", "playlist-wayfinding", "Static poster/QR awareness for wayfinding and family messaging."),
   endpoint("display-outdoor-future-signage", "Future Outdoor Digital Signage", "venue", "crossroads", "future_display", "unknown", "playlist-crossroads-tv", "Future outdoor signage inventory; no player integration is live."),
-  endpoint("display-venue-tv-dashboard", "Venue TV Dashboard", "venue", "crossroads", "web_dashboard", "online", "playlist-crossroads-tv", "Browser-based TV dashboard powered by GameDay OS."),
+  endpoint("display-venue-tv-dashboard", "Venue TV Dashboard", "venue", "crossroads", "web_dashboard", "online", "playlist-crossroads-tv", "Browser-based TV dashboard powered by Townstand."),
 ];
 
 export const crossroadsDisplayZones: DisplayZone[] = [

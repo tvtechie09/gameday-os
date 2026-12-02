@@ -17,9 +17,9 @@ function checked(formData: FormData, name: string): boolean {
 
 export async function provisionVenueAction(formData: FormData): Promise<void> {
   const ctx = await getSessionContext();
-  // Sales-led by design: only GameDay staff onboard a customer.
+  // Sales-led by design: only Townstand staff onboard a customer.
   if (!isPlatformAdmin(ctx) && !canManagePlatform(ctx)) {
-    redirect("/admin/onboarding?error=" + encodeURIComponent("Only GameDay platform staff can onboard a venue."));
+    redirect("/admin/onboarding?error=" + encodeURIComponent("Only Townstand platform staff can onboard a venue."));
   }
 
   const amount = String(formData.get("plan_amount") ?? "").trim();
@@ -95,7 +95,7 @@ export async function provisionVenueAction(formData: FormData): Promise<void> {
 export async function teardownDemoAction(formData: FormData): Promise<void> {
   const ctx = await getSessionContext();
   if (!isPlatformAdmin(ctx) && !canManagePlatform(ctx)) {
-    redirect("/admin/onboarding?error=" + encodeURIComponent("Only GameDay platform staff can tear down a demo."));
+    redirect("/admin/onboarding?error=" + encodeURIComponent("Only Townstand platform staff can tear down a demo."));
   }
   const organizationId = String(formData.get("organization_id") ?? "").trim();
   if (!organizationId) redirect("/admin/onboarding?error=" + encodeURIComponent("Pick a demo to tear down."));
