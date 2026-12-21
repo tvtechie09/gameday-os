@@ -51,7 +51,7 @@ export default async function VenueQrPage({ params }: VenueQrPageProps) {
           <div className="mx-auto grid h-16 w-16 place-items-center rounded-lg bg-[var(--black-soft)] text-xl font-black text-white">
             GD
           </div>
-          <p className="mt-4 text-sm font-bold uppercase tracking-[0.18em] text-[var(--accent-strong)]">GameDay OS</p>
+          <p className="mt-4 text-sm font-bold uppercase tracking-[0.18em] text-[var(--accent-strong)]">Townstand</p>
 
           {errorMessage ? (
             <div className="mt-8 rounded-lg border border-red-200 bg-red-50 p-5 text-left">
@@ -67,7 +67,7 @@ export default async function VenueQrPage({ params }: VenueQrPageProps) {
               </p>
 
               <div className="mx-auto mt-10 w-fit rounded-lg border border-[var(--line)] bg-white p-5 print:mt-12">
-                <FieldQrCode title="GameDay OS venue link QR code" value={publicVenueUrl} size={300} />
+                <FieldQrCode title="Townstand venue link QR code" value={publicVenueUrl} size={300} />
               </div>
 
               <p className="mx-auto mt-8 max-w-xl break-all rounded-lg bg-[var(--background)] p-4 text-sm font-bold text-[var(--muted)] print:text-base">
@@ -81,7 +81,7 @@ export default async function VenueQrPage({ params }: VenueQrPageProps) {
         </div>
 
         <footer className="mt-10 border-t border-[var(--line)] pt-5 text-sm font-bold text-[var(--muted)]">
-          Powered by GameDay OS
+          Powered by Townstand
         </footer>
       </div>
     </section>

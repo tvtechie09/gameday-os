@@ -52,7 +52,7 @@ export function ScheduleImportTool({ fields, venues }: { fields: Array<{ id: str
       <section className="rounded-lg border border-[var(--line)] bg-white p-5">
         <h2 className="text-lg font-black">2. Paste your schedule CSV</h2>
         <p className="mt-1 text-sm text-[var(--muted)]">
-          Works with exports from tournament and league tools. Recognized columns: date, time, field, home, away, title, sport. Field names must match your fields in GameDay OS.
+          Works with exports from tournament and league tools. Recognized columns: date, time, field, home, away, title, sport. Field names must match your fields in Townstand.
         </p>
         <textarea
           className="mt-3 min-h-44 w-full rounded-lg border border-[var(--line)] bg-[var(--background)] p-3 font-mono text-xs outline-none focus:border-[var(--accent)] focus:bg-white"

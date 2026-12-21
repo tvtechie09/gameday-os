@@ -34,7 +34,7 @@ export default async function ImpactPage({ searchParams }: { searchParams: Promi
           <p className="text-xs font-black uppercase tracking-[0.18em] text-emerald-600">Impact</p>
           <h1 className="mt-1 text-2xl font-black text-[var(--foreground)] sm:text-3xl">{venueName ?? "Your venue"}</h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
-            What GameDay OS actually did here in the last {rangeDays} days. Every number below is counted from real
+            What Townstand actually did here in the last {rangeDays} days. Every number below is counted from real
             records — nothing is modelled or estimated.
           </p>
         </div>

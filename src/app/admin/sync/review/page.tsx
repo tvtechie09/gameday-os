@@ -163,7 +163,7 @@ export default async function SyncReviewPage({ searchParams }: SyncReviewPagePro
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--accent-strong)]">Sync Review</p>
           <h1 className="mt-2 text-3xl font-black sm:text-4xl">Review external records</h1>
           <p className="mt-3 max-w-2xl text-base leading-7 text-[var(--muted)]">
-            Approve, reject, or import staged records before they become GameDay OS sessions.
+            Approve, reject, or import staged records before they become Townstand sessions.
           </p>
         </div>
         <Link href="/admin/sync/jobs" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-[var(--line)] bg-white px-5 py-3 text-sm font-bold">
