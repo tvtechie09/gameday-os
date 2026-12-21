@@ -1,0 +1,20 @@
+name: Townstand Venue Mobile Brand QA
+on:
+  pull_request:
+  push:
+    branches: [main, 'feature/townstand-brand-*']
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --config=playwright.brand-mobile.config.ts

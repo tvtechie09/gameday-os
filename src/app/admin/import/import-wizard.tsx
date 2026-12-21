@@ -45,7 +45,7 @@ const appColumns: Array<{ key: AppColumn; label: string; required?: boolean }> =
   { key: "notes", label: "Notes" },
 ];
 
-const sampleCsv = `# Venue and field names must match existing GameDay OS records exactly.
+const sampleCsv = `# Venue and field names must match existing Townstand records exactly.
 Venue,Field,Session Title,Date,Time,Home Team,Away Team,Sport Type,Status,Primary Link Label,Primary Link URL,Secondary Link Label,Secondary Link URL,Notes
 Example Sports Complex,Field 1,Pool Play Game,2026-07-12,09:00 AM,Home Team,Away Team,baseball,scheduled,GameChanger,https://example.com/gamechanger,YouTube,https://example.com/stream,Bring chairs`;
 

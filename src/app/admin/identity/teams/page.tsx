@@ -27,7 +27,7 @@ export default async function IdentityTeamsPage() {
       <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--accent-strong)]">Identity Platform</p>
       <h1 className="mt-2 text-3xl font-black sm:text-4xl">Teams</h1>
       <p className="mt-3 max-w-3xl text-base leading-7 text-[var(--muted)]">
-        Teams are the planning bridge between GameDay Team and GameDay Venue. The v1 foundation supports team members and placeholder team-to-session links without roster sync.
+        Teams are the planning bridge between Townstand Team and Townstand Venue. The v1 foundation supports team members and placeholder team-to-session links without roster sync.
       </p>
 
       <div className="mt-8 grid gap-4 lg:grid-cols-2">
@@ -54,7 +54,7 @@ export default async function IdentityTeamsPage() {
         }) : (
           <div className="rounded-lg border border-[var(--line)] bg-white p-6 lg:col-span-2">
             <h2 className="text-xl font-black">No teams yet</h2>
-            <p className="mt-2 text-sm leading-6 text-[var(--muted)]">The team graph is ready for future GameDay Team integration and session assignment workflows.</p>
+            <p className="mt-2 text-sm leading-6 text-[var(--muted)]">The team graph is ready for future Townstand Team integration and session assignment workflows.</p>
           </div>
         )}
       </div>

@@ -262,7 +262,7 @@ export default async function SessionCommandCenterPage({ params }: CommandCenter
               <Detail label="Session Link" value={connectedProfile.scoreboardProfileId ?? "Field fallback profile"} />
             </div>
           ) : (
-            <p className="rounded-lg bg-[var(--background)] p-3 text-sm font-semibold text-[var(--muted)]">No scoreboard profile configured. Manual GameDay OS scoreboard remains available.</p>
+            <p className="rounded-lg bg-[var(--background)] p-3 text-sm font-semibold text-[var(--muted)]">No scoreboard profile configured. Manual Townstand scoreboard remains available.</p>
           )}
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
             <Link className="ui-button ui-button-secondary" href={`/admin/sessions/${session.id}`}>Score Control</Link>

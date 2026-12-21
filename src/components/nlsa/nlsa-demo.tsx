@@ -30,7 +30,7 @@ export function NlsaHeader({ ctx, active, scenario }: { ctx: AccessContext; acti
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
         <div className="min-w-0">
-          <p className="text-xs font-black uppercase tracking-[0.16em] text-emerald-700">Nurve Sports Operations · Private demo</p>
+          <p className="text-xs font-black uppercase tracking-[0.16em] text-emerald-700">Townstand Venue · Private demo</p>
           <p className="mt-1 truncate text-lg font-black text-slate-950">{nlsaDemo.organization}</p>
           <p className="text-xs font-semibold text-slate-500">Signed in as {ctx.displayName} · NLSA scope only</p>
         </div>

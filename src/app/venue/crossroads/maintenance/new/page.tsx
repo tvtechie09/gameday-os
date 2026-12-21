@@ -22,7 +22,7 @@ export default async function CrossroadsMaintenanceNewPage({
       <div className="mb-6 rounded-lg border border-amber-200 bg-amber-50 p-4">
         <p className="text-sm font-black uppercase tracking-[0.14em] text-amber-950">Local request intake</p>
         <p className="mt-2 text-sm font-bold leading-6 text-amber-950">
-          This creates a local GameDay Venue maintenance request for demo review. CMMS and external ticketing integrations are future integration targets, not live connections.
+          This creates a local Townstand Venue maintenance request for demo review. CMMS and external ticketing integrations are future integration targets, not live connections.
         </p>
       </div>
       <MaintenanceRequestCenter

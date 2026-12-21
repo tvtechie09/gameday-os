@@ -320,7 +320,7 @@ export default async function PublicVenuePage({ params }: PublicVenuePageProps) 
                 <Image alt="" className="h-16 w-16 rounded-lg border border-white/25 bg-white object-contain p-1.5" height={64} src={logoUrl} unoptimized width={64} />
               ) : null}
               <div className="min-w-0">
-                <p className="text-xs font-black uppercase tracking-[0.18em] text-white/70">{organization?.name ?? "GameDay OS"}</p>
+                <p className="text-xs font-black uppercase tracking-[0.18em] text-white/70">{organization?.name ?? "Townstand"}</p>
                 <h1 className="truncate text-3xl font-black sm:text-5xl">{venue?.name ?? "Venue unavailable"}</h1>
               </div>
             </div>

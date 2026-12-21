@@ -32,7 +32,7 @@ export default async function IdentityRolesPage() {
       <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--accent-strong)]">Identity Platform</p>
       <h1 className="mt-2 text-3xl font-black sm:text-4xl">Identity Permission Matrix</h1>
       <p className="mt-3 max-w-3xl text-base leading-7 text-[var(--muted)]">
-        This page documents what each scoped Identity Platform role can access across core GameDay OS surfaces. Route-level enforcement is intentionally deferred until authentication and actor resolution are connected.
+        This page documents what each scoped Identity Platform role can access across core Townstand surfaces. Route-level enforcement is intentionally deferred until authentication and actor resolution are connected.
       </p>
 
       <section className="mt-8 grid gap-3 sm:grid-cols-3">

@@ -104,7 +104,7 @@ export function ScorePad({ token }: { token: string }) {
       setGame(view);
       persist(stored && stored.seq > view.seq ? stored.state : view.state);
     } catch {
-      setError("Could not reach GameDay OS. Check the connection and try again.");
+      setError("Could not reach Townstand. Check the connection and try again.");
     }
   };
 

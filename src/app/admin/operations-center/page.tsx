@@ -405,7 +405,7 @@ function AutomationTargets() {
     <section className="mt-8 rounded-lg border border-dashed border-[var(--line)] bg-white p-5 shadow-sm">
       <p className="text-xs font-black uppercase tracking-[0.16em] text-[var(--accent-strong)]">Automation Targets</p>
       <h2 className="mt-1 text-2xl font-black">Future control surfaces</h2>
-      <p className="mt-2 text-sm leading-6 text-[var(--muted)]">Placeholder only. GameDay OS does not control hardware, PA, scoreboards, streaming overlays, or push notifications yet.</p>
+      <p className="mt-2 text-sm leading-6 text-[var(--muted)]">Placeholder only. Townstand does not control hardware, PA, scoreboards, streaming overlays, or push notifications yet.</p>
       <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         {targets.map((target) => (
           <article className="rounded-lg bg-[var(--background)] p-4" key={target}>

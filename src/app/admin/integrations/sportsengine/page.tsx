@@ -13,7 +13,7 @@ export default function SportsEngineIntegrationPage() {
         <p className="text-xs font-black uppercase tracking-[0.18em] text-[var(--accent-strong)]">SportsEngine</p>
         <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">SportsEngine Schedule Integration</h1>
         <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-[var(--muted)]">
-          SportsEngine is registered as an OAuth2 provider ready for real credentials. GameDay OS will ingest schedule data after OAuth is connected; it will not fake successful connections or generate mock SportsEngine games.
+          SportsEngine is registered as an OAuth2 provider ready for real credentials. Townstand will ingest schedule data after OAuth is connected; it will not fake successful connections or generate mock SportsEngine games.
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
           <Link className="ui-button ui-button-primary min-h-11" href="/admin/integrations">Open Integration Framework</Link>

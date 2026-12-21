@@ -448,7 +448,7 @@ export default async function PublicFieldPage({ params }: FieldPageProps) {
   const secondaryColor = venue?.secondaryColor ?? organization?.secondaryColor ?? "#111827";
   const logoUrl = venue?.logoUrl ?? organization?.logoUrl;
   const bannerUrl = venue?.bannerUrl ?? organization?.bannerUrl;
-  const brandName = organization?.name ?? "GameDay OS";
+  const brandName = organization?.name ?? "Townstand";
   const brandedHeaderStyle: CSSProperties = bannerUrl
     ? {
       backgroundImage: `linear-gradient(120deg, ${secondaryColor}e6, ${primaryColor}cc), url(${bannerUrl})`,

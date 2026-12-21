@@ -481,7 +481,7 @@ export default async function SystemHealthPage() {
           <div>
             <h2 className="text-xl font-black">System Health uses existing schema only</h2>
             <p className="mt-2 text-sm font-semibold leading-6">
-              These checks are calculated from venues, fields, sessions, sponsors, alerts, resources, volunteers, external sources, sync jobs, and analytics tables already present in GameDay OS.
+              These checks are calculated from venues, fields, sessions, sponsors, alerts, resources, volunteers, external sources, sync jobs, and analytics tables already present in Townstand.
             </p>
           </div>
         </div>

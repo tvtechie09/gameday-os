@@ -273,7 +273,7 @@ function DigitalExperienceView() {
         <p className="text-sm font-black uppercase tracking-[0.14em] text-red-900">Current vs Future</p>
         <h2 className="mt-2 text-2xl font-black text-red-950">Emergency banner override is modeled, not connected to live emergency systems</h2>
         <p className="mt-3 text-sm font-bold leading-6 text-red-900">
-          GameDay OS can preview public pages, TV dashboards, sponsor panels, Village event ads, and menu board placeholders today. Signage players, POS/menu systems, PA, and emergency integrations require partner approval and implementation.
+          Townstand can preview public pages, TV dashboards, sponsor panels, Village event ads, and menu board placeholders today. Signage players, POS/menu systems, PA, and emergency integrations require partner approval and implementation.
         </p>
       </div>
     </div>

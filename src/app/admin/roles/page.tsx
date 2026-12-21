@@ -37,7 +37,7 @@ export default async function RolesPage() {
         <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--accent-strong)]">Role Framework</p>
         <h1 className="mt-2 text-3xl font-black sm:text-4xl">Roles and permissions</h1>
         <p className="mt-3 max-w-3xl text-base leading-7 text-[var(--muted)]">
-          Framework-only role definitions for GameDay OS. Authentication and permission enforcement will be added later.
+          Framework-only role definitions for Townstand. Authentication and permission enforcement will be added later.
         </p>
       </div>
 

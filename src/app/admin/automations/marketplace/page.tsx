@@ -11,7 +11,7 @@ export default function AutomationMarketplacePage() {
           <div>
             <h1 className="text-3xl font-black tracking-tight sm:text-4xl">Automation Template Marketplace</h1>
             <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-[var(--muted)]">
-              Install internal GameDay OS automation templates with one guided setup. Templates are approved, scoped, permission checked, and audit logged server-side.
+              Install internal Townstand automation templates with one guided setup. Templates are approved, scoped, permission checked, and audit logged server-side.
             </p>
           </div>
           <Link className="ui-button ui-button-secondary min-h-11" href="/admin/automations">

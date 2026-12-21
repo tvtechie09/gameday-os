@@ -249,7 +249,7 @@ function buildSqlFixScript(expected: ExpectedSchema, audit: AuditResult) {
   const missingColumnSql = audit.missingColumns.map(({ column, table }) => `alter table public.${table.name}\n  add column if not exists ${column.definition};`);
 
   return [
-    "-- GameDay OS schema audit fix script",
+    "-- Townstand schema audit fix script",
     "-- Review before running in Supabase SQL Editor.",
     ...missingTableSql,
     ...missingColumnSql,
@@ -379,7 +379,7 @@ export default async function SchemaAuditPage() {
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--accent-strong)]">Schema audit</p>
           <h1 className="mt-2 text-3xl font-black sm:text-4xl">Schema Audit & Migration Center</h1>
           <p className="mt-3 max-w-3xl text-base leading-7 text-[var(--muted)]">
-            Compare GameDay OS expected schema against live Supabase metadata before pages fail. This page is read-only.
+            Compare Townstand expected schema against live Supabase metadata before pages fail. This page is read-only.
           </p>
         </div>
         <div className="flex flex-col gap-2 sm:flex-row">
