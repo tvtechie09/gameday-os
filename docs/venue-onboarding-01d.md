@@ -1,0 +1,9 @@
+# TS-VENUE-ONB-01D — Integration compatibility discovery
+
+Stacked on 01C. Authorized read-only view of saved current inventory. A stale parent revision, unsaved inventory, invalid assignment or expired/changed linked evidence blocks matching. Coverage uses the existing field/zone model; grouped physical assets are shown once and explicit absences are not inferred from missing records.
+
+Discovery reads the code-defined integration, scoreboard and venue-mode registries. It never reads credential values, scans networks, calls vendors, provisions devices, writes equipment state or changes source authority. Exact supported controller model tokens are required for Fair-Play; the MP-80 output remains unverified. Daktronics and Fair-Play MP-70/73 have recorded read-only software paths, not verified device eligibility. Nevco and Electro-Mech are reserved. Streaming is a framework, not a camera API; security-video access is out of scope. Meraki is a placeholder. Weather service is independent of physical equipment. Other assets remain unavailable rather than fabricating a connector.
+
+Two distinct statuses describe the software path and actual inventory asset eligibility. Inventory does not capture verified firmware/protocol/license/vendor/owner authorization, so no existing asset is marked hardware-supported; a future acceptance/provisioning step must gather these checks and independently validate permissions. Presence, ownership, model text and a working device alone do not confirm integration eligibility. No physical outputs. See #24 for source-authority and loop prevention.
+
+Tests cover the registry boundaries, exact model matching, missing/unknown assets, grouped/shared coverage, absences, stale/invalid inventory, and video/privacy boundaries. Repository CI must pass before review. Isolated staging with migrations 01A-C applied and an authorized fictional venue remains required for browser/real authorization acceptance. Production unchanged.
