@@ -20,6 +20,7 @@ export default async function CompatibilityPage(){
     <p className="mt-2">{f.reason}</p>
     {f.prerequisites.length>0&&<ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{f.prerequisites.map(p=><li key={p}>{p}</li>)}</ul>}
    </li>)}</ul>}
+   <Link href="/admin/venues/onboarding/recommendations" className="mt-6 inline-block font-bold underline">Review recommended automations</Link>
   </>}
  </section>;
 }
