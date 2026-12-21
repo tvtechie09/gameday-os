@@ -3,6 +3,12 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      venue_onboarding_inventory: {
+        Row: { organization_id: string; actor_user_id: string; payload: Json; revision: number; parent_revision: number; updated_at: string };
+        Insert: { organization_id: string; actor_user_id: string; payload: Json; revision?: number; parent_revision: number; updated_at?: string };
+        Update: { payload?: Json; revision?: number; parent_revision?: number; updated_at?: string };
+        Relationships: [];
+      };
       venue_onboarding_evidence: {
         Row: { id: string; organization_id: string; actor_user_id: string; field_id: string | null; fingerprint: string; jpeg_base64: string; findings: Json; review: Json; recognition_state: string; revision: number; created_at: string; expires_at: string };
         Insert: { id?: string; organization_id: string; actor_user_id: string; field_id?: string | null; fingerprint: string; jpeg_base64: string; findings?: Json; review?: Json; recognition_state?: string; revision?: number; created_at?: string; expires_at?: string };
