@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Image from "next/image";
 import { MAX_PHOTO_BYTES, EQUIPMENT_CATEGORIES, type ReviewedFinding, type EquipmentCategory } from "@/lib/equipment-evidence";
 import type { OnboardingField } from "@/lib/venue-onboarding";
 import type { Evidence } from "@/lib/services/onboarding-evidence";
@@ -13,7 +14,7 @@ async function compress(file: File): Promise<Blob> {
   if (file.size > 20_000_000) throw new Error("Photo exceeds 20 MB.");
   const url = URL.createObjectURL(file);
   try {
-    const image = new Image();
+    const image = new window.Image();
     image.src = url;
     await image.decode();
     const canvas = document.createElement("canvas");
@@ -45,7 +46,7 @@ export function EquipmentForm({ org, fields, initial, ai }: { org: string; field
     if (!files || !equipmentOnly) return;
     setBusy(true); setMessage("");
     try {
-      const items = [];
+      const items: { id: string; blob: Blob; field: string }[] = [];
       for (const file of Array.from(files).slice(0, Math.max(0, 30 - queue.length - records.length))) {
         items.push({ id: crypto.randomUUID(), blob: await compress(file), field });
       }
@@ -116,7 +117,7 @@ export function EquipmentForm({ org, fields, initial, ai }: { org: string; field
     </div>)}
     {selected && <fieldset disabled={busy} className="grid gap-3 rounded-xl border p-4">
       <h2 className="text-lg font-bold">Verify equipment</h2>
-      {photo && /* eslint-disable-next-line @next/next/no-img-element */ <img src={photo} alt="Private equipment evidence" className="max-h-72 w-full object-contain" />}
+      {photo && <Image unoptimized src={photo} width={1280} height={1280} alt="Private equipment evidence" className="max-h-72 w-full object-contain" />}
       {ai ? <><label className="flex gap-2"><input type="checkbox" checked={allowAI} onChange={e => setAllowAI(e.target.checked)} />I authorize sending this equipment-only photo to the configured recognition provider.</label><button className={button} disabled={!allowAI || !photo || !["not_requested", "failed"].includes(selected.state)} onClick={analyze}>Suggest equipment with AI</button></> : <p className="text-sm">AI provider not enabled. Identify equipment manually.</p>}
       <p className="text-sm">Verify every suggestion. A confirmed observation is not proof of operation, ownership or integration eligibility.</p>
       {review.map((r,i) => <div key={i} className="grid gap-2 rounded-lg border p-3">
