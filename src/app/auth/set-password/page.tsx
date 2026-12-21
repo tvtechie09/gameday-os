@@ -12,7 +12,7 @@ export default async function SetPasswordPage() {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-4 py-12 sm:px-6">
       <div className="mb-8">
-        <p className="text-xs font-black uppercase tracking-[0.2em] text-emerald-600">Nurve Sports Operations</p>
+        <p className="text-xs font-black uppercase tracking-[0.2em] text-emerald-600">Townstand Venue</p>
         <h1 className="mt-2 text-3xl font-black leading-tight text-[var(--foreground)]">Set your password</h1>
         <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
           Choose the password you&apos;ll use to sign in from now on.
