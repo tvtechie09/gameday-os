@@ -6,7 +6,7 @@ import { requirePermission } from "./identity";
 import { duplicateVenueCandidates, emptyOnboardingDraft, parseOnboardingDraft, type OnboardingDraft } from "../venue-onboarding";
 import type { Json } from "@/lib/supabase/types";
 
-async function authorize() {
+export async function authorizeVenueOnboarding() {
   const ctx = await getSessionContext();
   if (!ctx || !ctx.userId || ctx.isImpersonating || !hasPermission(ctx, "venue.manage")) throw new Error("Venue onboarding is not available for this session.");
   const organizationId = ctx.scopeType === "organization" ? ctx.scopeId : isPlatformAdmin(ctx) ? await getCurrentOrganizationScope() : null;
@@ -25,7 +25,7 @@ async function candidates(organizationId: string, draft: OnboardingDraft) {
 }
 
 export async function loadVenueOnboarding(): Promise<DraftSnapshot> {
-  const { organizationId, actorId } = await authorize();
+  const { organizationId, actorId } = await authorizeVenueOnboarding();
   const { data, error } = await getSupabaseAdminClient().from("venue_onboarding_drafts").select("payload,revision").eq("organization_id", organizationId).eq("actor_user_id", actorId).maybeSingle();
   if (error) throw new Error("Unable to load the onboarding draft.");
   const draft = data ? parseOnboardingDraft(data.payload) : emptyOnboardingDraft;
@@ -33,7 +33,7 @@ export async function loadVenueOnboarding(): Promise<DraftSnapshot> {
 }
 
 export async function saveVenueOnboarding(input: unknown, expectedRevision: number, expectedOrganizationId: string): Promise<DraftSnapshot> {
-  const { organizationId, actorId } = await authorize();
+  const { organizationId, actorId } = await authorizeVenueOnboarding();
   if (organizationId !== expectedOrganizationId) throw new Error("Organization changed. Reload before saving.");
   if (!Number.isSafeInteger(expectedRevision) || expectedRevision < 0 || expectedRevision >= 2147483646) throw new Error("Invalid draft revision.");
   const draft = parseOnboardingDraft(input);

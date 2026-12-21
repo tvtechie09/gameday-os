@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { parseOnboardingDraft, reviewIssues, onboardingSports, type OnboardingDraft } from "@/lib/venue-onboarding";
 import { VENUE_TIMEZONE_OPTIONS } from "@/lib/venue-timezone";
 import type { DraftSnapshot } from "@/lib/services/venue-onboarding";
@@ -88,6 +89,7 @@ export function OnboardingForm({ initial }: { initial: DraftSnapshot }) {
           <p className="text-sm text-[var(--muted)]">Saving does not publish a venue, change schedules, or activate integrations.</p>
         </>}
       </fieldset>
+      {revision > 0 && !dirty && <Link className="min-h-11 rounded-lg border px-4 py-3 font-semibold" href="/admin/venues/onboarding/equipment">Continue to equipment walkthrough</Link>}
       <p aria-live="polite" className="text-sm">{message || (dirty ? "Unsaved changes" : revision ? "Saved draft" : "New draft")}</p>
       <div className="flex flex-wrap gap-2">
         {step > 0 && <button className={button} disabled={busy} onClick={() => setStep(step - 1)}>Back</button>}
