@@ -49,7 +49,7 @@ export function FeedbackForm({ defaultRole }: { defaultRole: string }) {
           {isPending ? "Sending..." : "Send Feedback"}
         </button>
       </div>
-      {result?.ok ? <p className="rounded-lg bg-green-50 p-3 text-sm font-bold text-green-800">Thanks — your feedback went straight to the GameDay team.</p> : null}
+      {result?.ok ? <p className="rounded-lg bg-green-50 p-3 text-sm font-bold text-green-800">Thanks — your feedback went straight to the Townstand team.</p> : null}
       {result?.error ? <p className="rounded-lg bg-red-50 p-3 text-sm font-bold text-red-800">{result.error}</p> : null}
     </form>
   );

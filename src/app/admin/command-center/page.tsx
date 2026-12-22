@@ -210,7 +210,7 @@ export default async function CommandCenterPage() {
     <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6">
       <header className="flex flex-col gap-3 border-b border-[var(--line)] pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.18em] text-[var(--accent-strong)]">GameDay Command Center</p>
+          <p className="text-xs font-black uppercase tracking-[0.18em] text-[var(--accent-strong)]">Townstand Command Center</p>
           <h1 className="mt-1 text-2xl font-black leading-tight text-[var(--foreground)] sm:text-3xl">{view.venueName}</h1>
           <p className="mt-1 text-sm font-semibold text-[var(--muted)]">{dateLabel} · {timeZoneAbbreviation(view.timeZone)} · updated {generatedLabel}</p>
         </div>

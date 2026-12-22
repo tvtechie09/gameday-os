@@ -380,7 +380,7 @@ async function executeAutomationAction(workflow: AutomationWorkflow, action: Aut
       return;
     }
     case "notify_admins":
-      await createRunLog(runId, workflow.id, "info", dryRun ? "Dry run validated the admin notification; no notification was queued." : "Admin notification queued inside GameDay OS.", { channel: readStringFromJson(action.actionConfig, "channel") ?? "admin_dashboard", dryRun });
+      await createRunLog(runId, workflow.id, "info", dryRun ? "Dry run validated the admin notification; no notification was queued." : "Admin notification queued inside Townstand.", { channel: readStringFromJson(action.actionConfig, "channel") ?? "admin_dashboard", dryRun });
       return;
     default:
       throw new AutomationError(`Unsupported Phase 1 automation action: ${action.actionType}`);

@@ -154,7 +154,7 @@ export default async function CrossroadsTvPage({ searchParams }: CrossroadsTvPag
                 <div>
                   <p className="text-sm font-black uppercase tracking-[0.18em] text-green-300">Media Engine Demo</p>
                   <h2 className="mt-2 text-3xl font-black">Field 6B Live with score overlay</h2>
-                  <p className="mt-2 text-sm font-bold leading-6 text-white/70">Mock camera feed routed through GameDay Media Engine. No real camera, OBS, RTMP, YouTube, or signage system is connected.</p>
+                  <p className="mt-2 text-sm font-bold leading-6 text-white/70">Mock camera feed routed through Townstand Media Engine. No real camera, OBS, RTMP, YouTube, or signage system is connected.</p>
                 </div>
                 <Link className="rounded-lg bg-green-300 px-4 py-3 text-sm font-black text-black" href="/demo/crossroads/media">
                   Open Media Engine

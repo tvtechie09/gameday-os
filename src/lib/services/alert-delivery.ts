@@ -25,7 +25,7 @@ export function buildAlertEmail(alert: Pick<Alert, "title" | "message" | "alertT
   const prefix = alert.alertPriority === "urgent" ? "[URGENT] " : alert.alertType === "weather" ? "[Weather] " : "";
   return {
     subject: prefix + alert.title + " — " + venueName,
-    text: alert.message + "\n\n— " + venueName + " via GameDay OS\nYou get these because you followed a field at this venue."
+    text: alert.message + "\n\n— " + venueName + " via Townstand\nYou get these because you followed a field at this venue."
   };
 }
 
@@ -39,7 +39,7 @@ function getAdminClient() {
 export async function sendViaResend(to: string, subject: string, text: string) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return { sent: false as const, provider: "", error: "" };
-  const from = process.env.ALERT_EMAIL_FROM || "GameDay OS Alerts <onboarding@resend.dev>";
+  const from = process.env.ALERT_EMAIL_FROM || "Townstand Alerts <onboarding@resend.dev>";
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",

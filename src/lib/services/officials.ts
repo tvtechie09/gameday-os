@@ -153,7 +153,7 @@ export async function assignOfficial(
     const { data: session } = await supabase.from("sessions").select("title,home_team,away_team,start_time").eq("id", input.sessionId).maybeSingle();
     const label = session?.title || (session ? session.home_team + " vs " + session.away_team : "a game");
     const when = session?.start_time ? new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short" }).format(new Date(session.start_time)) : "";
-    const delivery = await sendViaResend(email, "[GameDay OS] You're assigned: " + label, "You've been assigned as " + (input.role || "umpire") + " for " + label + (when ? " on " + when : "") + ".\n\nConfirm or decline here: " + confirmUrl);
+    const delivery = await sendViaResend(email, "[Townstand] You're assigned: " + label, "You've been assigned as " + (input.role || "umpire") + " for " + label + (when ? " on " + when : "") + ".\n\nConfirm or decline here: " + confirmUrl);
     deliveryStatus = classifyOfficialDelivery(email, delivery);
   }
   return { official: mapOfficial(data), conflicts, confirmUrl, deliveryStatus };
