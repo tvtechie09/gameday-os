@@ -4,5 +4,10 @@
       "path": "/api/weather/auto-check",
       "schedule": "0 12 * * *"
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "review/ts-venue-onb-01j": false
+    }
+  }
 }

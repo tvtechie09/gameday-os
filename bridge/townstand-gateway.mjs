@@ -20,7 +20,7 @@ async function enroll(){
  const origin=gatewayOrigin(process.env.TOWNSTAND_GATEWAY_URL||"");
  const gatewayId=process.env.TOWNSTAND_GATEWAY_ID||"";
  let identity;
- try{identity=readIdentity(path);}catch(error){if(error?.code!=="ENOENT")throw error;identity=createIdentity(origin,gatewayId);persistIdentity(path,identity);}
+ try{identity=readIdentity(path,{durable:true});}catch(error){if(error?.code!=="ENOENT")throw error;identity=createIdentity(origin,gatewayId);persistIdentity(path,identity);}
  if(identity.origin!==origin||identity.gatewayId!==gatewayId)throw new Error("Existing identity is bound to a different gateway.");
  // If the prior claim response was lost, the securely stored token can already
  // authenticate. Avoid consuming another claim or overwriting the identity.
@@ -32,6 +32,9 @@ async function enroll(){
 }
 async function run(){
  const identity=readIdentity(path);
+ // Configured scope is an optional second check; identity is still authoritative.
+ if(process.env.TOWNSTAND_GATEWAY_URL&&gatewayOrigin(process.env.TOWNSTAND_GATEWAY_URL)!==identity.origin)throw new Error("Configured origin mismatch.");
+ if(process.env.TOWNSTAND_GATEWAY_ID&&process.env.TOWNSTAND_GATEWAY_ID!==identity.gatewayId)throw new Error("Configured gateway mismatch.");
  // Validate configured transport before entering the retry loop.
  heartbeatPayload(identity,transport,0);
  let delay=1000;

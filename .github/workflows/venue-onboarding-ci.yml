@@ -2,6 +2,9 @@ name: Venue onboarding CI
 on:
   pull_request:
   workflow_dispatch:
+  push:
+    branches:
+      - 'review/ts-venue-onb-01j'
 permissions:
   contents: read
 jobs:
