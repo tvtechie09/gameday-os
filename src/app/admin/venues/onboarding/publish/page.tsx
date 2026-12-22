@@ -13,7 +13,7 @@ export default async function PublishPage({searchParams}:{searchParams:Promise<{
  {q.saved&&<p role="status" className="mt-4">Publication updated.</p>}
  {!s?<p role="alert" className="mt-6">Save an authorized venue draft first. Isolated staging migrations may be required.</p>:s.receipt?<div className="mt-6 space-y-4">
  <h2 className="text-xl font-bold">Venue published</h2><p>Canonical venue and fields created. Field status starts closed until an authorized venue operator verifies availability. No schedules or integrations were activated.</p>
- <Link className="font-bold underline" href="/admin/venues">Manage venues</Link>{" · "}<Link className="font-bold underline" href="/admin/fields">Manage fields</Link>
+ <Link className="font-bold underline" href="/admin/venues">Manage venues</Link>{" · "}<Link className="font-bold underline" href="/admin/fields">Manage fields</Link>{" · "}<Link className="font-bold underline" href="/admin/venues/onboarding/gateway">Optional gateway enrollment</Link>
  <form action={visibilityAction} className="rounded-lg border p-4"><input type="hidden" name="org" value={s.org}/><input type="hidden" name="venueId" value={s.receipt.venue_id}/>
  <p>The limited QR visitor profiles are {s.receipt.public_enabled?"visible":"withdrawn"}. This does not change canonical venue management or existing public pages.</p>
  <button className="ui-button ui-button-secondary mt-3 min-h-11" name="visibility" value={s.receipt.public_enabled?"hide":"show"}>{s.receipt.public_enabled?"Withdraw QR profiles":"Restore QR profiles"}</button></form>

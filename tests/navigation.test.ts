@@ -93,3 +93,14 @@ test("getRoleHome sends venue operators to the Command Center, others to /today"
   assert.equal(getRoleHome(ctxFor("coach")), "/today");
   assert.equal(getRoleHome(null), "/dev-login");
 });
+
+ test("onboarding and gateway have narrow organization-scoped guards without widening venue administration",()=>{
+ const ctx={...ctxFor("venue_director"),roleKey:"organization_admin",scopeType:"organization",scopeId:"o1",venueId:null,isImpersonating:false};
+ assert.equal(guardForAdminPath("/admin/venues/onboarding")(ctx),true);
+ assert.equal(guardForAdminPath("/admin/venues/onboarding/gateway")(ctx),true);
+ assert.equal(guardForAdminPath("/admin/venues")(ctx),false);
+ assert.equal(guardForAdminPath("/admin/venues/onboarding/gateway")({...ctx,permissions:new Set(["venue.manage"])}),false);
+ assert.equal(guardForAdminPath("/admin/venues/onboarding/gateway")({...ctx,isImpersonating:true}),false);
+ assert.equal(guardForAdminPath("/admin/venues/onboarding/gateway")(ctxFor("venue_director")),false);
+ assert.equal(guardForAdminPath("/admin/venues/onboarding/gateway")(null),false);
+});

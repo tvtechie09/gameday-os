@@ -2810,6 +2810,12 @@ export type Database = {
     };
     Views: Record<string, never>;
     Functions: {
+      start_venue_gateway_enrollment: { Args: { p_org: string; p_actor: string; p_venue: string; p_field: string; p_claim_hash: string }; Returns: string };
+      claim_venue_gateway: { Args: { p_gateway: string; p_claim_hash: string; p_token_hash: string }; Returns: boolean };
+      heartbeat_venue_gateway: { Args: { p_gateway: string; p_token_hash: string; p_transport: string; p_version: string; p_uptime: number }; Returns: boolean };
+      revoke_venue_gateway: { Args: { p_org: string; p_actor: string; p_venue: string; p_gateway: string }; Returns: boolean };
+      list_venue_gateways: { Args: { p_org: string; p_actor: string; p_venue: string }; Returns: Array<{ id: string; field_id: string; status: string; claim_expires_at: string | null; last_seen_at: string | null; transport: string | null; agent_version: string | null; uptime_seconds: number | null; created_at: string }> };
+      list_gateway_inventory_candidates: { Args: { p_org: string; p_actor: string; p_venue: string }; Returns: Array<{ asset_id: string; field_id: string; asset_name: string; category: string; manufacturer: string | null; model: string | null }> };
       get_onboarded_field_profile: { Args: { p_field: string }; Returns: Array<{ venue_name: string; address: string | null; timezone: string; field_name: string; sport: string }> };
       publish_onboarded_venue: { Args: { p_org: string; p_actor: string; p_draft_revision: number; p_inventory_revision: number; p_plan_revision: number }; Returns: string };
       set_onboarded_profile_visibility: { Args: { p_org: string; p_actor: string; p_venue: string; p_enabled: boolean }; Returns: boolean };

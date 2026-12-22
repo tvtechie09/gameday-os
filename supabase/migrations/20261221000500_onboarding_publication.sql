@@ -60,8 +60,9 @@ begin
  -- No arbitrary URLs, descriptions, map notes, photos, or network data in public rows.
  insert into public.venues(organization_id,name,address,timezone,status) values(p_org,d.payload->>'name',d.payload->>'address',d.payload->>'timezone','Live') returning id into vid;
  for item in select value from jsonb_array_elements(d.payload->'fields') loop
-  insert into public.fields(id,organization_id,venue_id,name,sport_type,status,field_status)
-   values((item->>'id')::uuid,p_org,vid,item->>'name',item->>'sport','closed','closed');
+  -- The canonical application status is field_status; legacy status has a different enum on older environments.
+  insert into public.fields(id,organization_id,venue_id,name,sport_type,field_status)
+   values((item->>'id')::uuid,p_org,vid,item->>'name',item->>'sport','closed');
  end loop;
  if inv.revision is not null then
   for z in select value from jsonb_array_elements(inv.payload->'zones') loop
