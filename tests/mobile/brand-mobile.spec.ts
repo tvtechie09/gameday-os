@@ -32,3 +32,34 @@ test("fictional parent role does not see staff work items", async ({ page }) => 
   await expect(page.getByText("Staff Mode is hidden from parent/family roles")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Assigned Maintenance Requests" })).toHaveCount(0);
 });
+
+
+test("JP Sports native Venue preview uses approved field changes across roles", async ({ page }) => {
+  const response = await page.goto("/demo/jp-sports");
+  expect(response?.ok()).toBeTruthy();
+  await expect(page).toHaveTitle("JP Sports · Townstand Venue Preview");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("connected tournament-day");
+  await expect(page.getByRole("button", { name: "Approve and publish to demo views" })).toBeDisabled();
+  await page.getByRole("button", { name: "Simulate field change to Field 4" }).click();
+  await page.getByRole("button", { name: "Family", exact: true }).click();
+  await expect(page.getByTestId("jp-published-assignment")).toHaveText("Field 2 · 9:30 AM");
+  await page.getByRole("button", { name: "Command Center" }).click();
+  await page.getByRole("checkbox", { name: "Confirm sample destination availability and official organizer approval" }).check();
+  await page.getByRole("button", { name: "Approve and publish to demo views" }).click();
+  for (const role of ["Family", "Coach", "Gate & field"] as const) {
+    await page.getByRole("button", { name: role, exact: true }).click();
+    await expect(page.getByTestId("jp-published-assignment")).toHaveText("Field 4 · 9:30 AM");
+  }
+  await expect(page.getByText(/Field 2 sign: Game moved/)).toBeVisible();
+  await page.getByRole("button", { name: "Venue display" }).click();
+  await expect(page.getByText("Field 4", { exact: true })).toBeVisible();
+  await expect(page.getByText("Field 3", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Staff & equipment" }).click();
+  await expect(page.getByRole("heading", { name: "Field readiness checklist" })).toBeVisible();
+  await page.getByRole("button", { name: "Tournament", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Venue field board · actual command center logic" })).toBeVisible();
+  await page.getByRole("button", { name: "Reset demo" }).click();
+  await expect(page.getByRole("button", { name: "Simulate field change to Field 4" })).toBeEnabled();
+  const width=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
+  expect(width.scroll).toBeLessThanOrEqual(width.viewport+1);
+});

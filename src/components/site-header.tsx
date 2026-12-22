@@ -50,7 +50,8 @@ export function SiteHeader() {
     pathname === "/today" ||
     pathname.startsWith("/today/") ||
     pathname.startsWith("/demo/nlsa") ||
-    pathname.startsWith("/demo/manhattan-patriots")
+    pathname.startsWith("/demo/manhattan-patriots") ||
+    pathname.startsWith("/demo/jp-sports")
   ) {
     return null;
   }
