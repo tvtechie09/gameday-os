@@ -49,7 +49,7 @@ export default async function VenueQrPage({ params }: VenueQrPageProps) {
       <div className="mx-auto flex min-h-[11in] max-w-[8.5in] flex-col justify-between rounded-lg border border-[var(--line)] bg-white p-8 text-center shadow-sm print:min-h-screen print:max-w-none print:rounded-none print:border-0 print:p-[0.65in] print:shadow-none">
         <div>
           <div className="mx-auto grid h-16 w-16 place-items-center rounded-lg bg-[var(--black-soft)] text-xl font-black text-white">
-            GD
+            TS
           </div>
           <p className="mt-4 text-sm font-bold uppercase tracking-[0.18em] text-[var(--accent-strong)]">Townstand</p>
 

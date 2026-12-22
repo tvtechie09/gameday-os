@@ -8,6 +8,8 @@ Open these locally at `http://localhost:3000` or on the deployed `NEXT_PUBLIC_AP
 
 Primary flow:
 
+- `/demo/venue` — Townstand Venue demo launchpad, with all existing Crossroads views and football/soccer concepts.
+
 - `/demo/crossroads/today`
 - `/venue/crossroads`
 - `/demo/crossroads/presentation`
@@ -62,7 +64,7 @@ Bar / Concession / Chill Zone TV:
 - Designed for TV/projector display with no login-required controls.
 - Shows rotating display playlist content: live scores, upcoming games, weather/emergency banner, sponsor placement, Village event promotion, and menu/food promotion.
 - Shows demo venue channels: Crossroads Live, Tournament HQ, Village Events, Weather & Safety, Sponsor Rotation, and Menu/Concessions.
-- Shows GameDay Media Engine preview: mock Field 6B camera, score overlay, and routing to venue display endpoints.
+- Shows Townstand Media Engine preview: mock Field 6B camera, score overlay, and routing to venue display endpoints.
 - Digital signage players, POS/menu systems, and emergency display override integrations are not live.
 
 Media Engine:
@@ -169,7 +171,7 @@ Demoed today:
 - Community Dashboard with Village events, community announcements, tourism/visitor messaging placeholder, sponsor/community partner highlights, and Explore New Lenox messaging.
 - QR Context demo showing parent, staff, and tournament views from a Field 6 scan.
 - Future Vision phases for Connected Venue Software, Read-Only Integrations, Approved Vendor Integrations, Smart Venue / AI / Wayfinding, and Connected Municipality.
-- GameDay Media Engine foundation for video sources, audio sources, overlay templates, overlay render jobs, media channels, distribution endpoints, media routes, and media sessions.
+- Townstand Media Engine foundation for video sources, audio sources, overlay templates, overlay render jobs, media channels, distribution endpoints, media routes, and media sessions.
 
 Platform-ready foundation:
 

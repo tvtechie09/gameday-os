@@ -20,8 +20,8 @@ export interface VenueModeProviderDefinition {
 export const venueModeProviderDefinitions: VenueModeProviderDefinition[] = [
   {
     key: "manual",
-    name: "Manual / GameDay OS",
-    description: "Provider-neutral endpoints managed directly inside GameDay OS.",
+    name: "Manual / Townstand",
+    description: "Provider-neutral endpoints managed directly inside Townstand.",
     supportedEndpointTypes: ["qr_entry", "equipment", "display", "api", "other"],
     capabilities: ["venue_map", "qr_entry", "equipment_status", "display_status"],
     implemented: true,

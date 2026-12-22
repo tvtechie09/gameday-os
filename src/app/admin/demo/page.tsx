@@ -12,6 +12,7 @@ export default function DemoDataPage() {
           Townstand does not include an automated demo-data cleanup tool yet. Use System Health to identify likely demo, sample, or test records before a real pilot.
         </p>
         <div className="mt-6 flex flex-col gap-2 sm:flex-row">
+          <Link className="ui-button ui-button-secondary" href="/demo/venue">Open Venue demo tour</Link>
           <Link className="ui-button ui-button-primary" href="/admin/system-health">
             Open System Health
           </Link>

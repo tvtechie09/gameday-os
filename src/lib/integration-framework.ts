@@ -111,7 +111,7 @@ export const integrationProviders: IntegrationProviderDefinition[] = [
     authType: "server_env",
     category: "scoreboard",
     credentialRequirements: [{ envVar: "DAKTRONICS_ADAPTER_TOKEN", label: "Local adapter token", required: true, secret: true }],
-    description: "Read-only Daktronics scoreboard feed receiver for local venue adapters. GameDay OS never sends physical scoreboard control commands in this phase.",
+    description: "Read-only Daktronics scoreboard feed receiver for local venue adapters. Townstand never sends physical scoreboard control commands in this phase.",
     key: "daktronics",
     name: "Daktronics",
     supportsManualSync: false,

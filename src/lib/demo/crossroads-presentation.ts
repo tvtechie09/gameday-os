@@ -14,7 +14,7 @@ export const crossroadsPresentationScenes: PresentationScene[] = [
     id: "staff-readiness",
     narrative: "The venue opens with one shared operating view instead of radio calls, texts, and scattered checklists.",
     talkingPoints: [
-      "GameDay OS is the Connected Venue Operating System.",
+      "Townstand is the Connected Venue Operating System.",
       "Staff can see fields, maintenance, safety notices, and communication surfaces before the first pitch.",
       "Mock and future integrations are labeled clearly so the demo does not imply live vendor control.",
     ],
@@ -80,7 +80,7 @@ export const crossroadsPresentationScenes: PresentationScene[] = [
       "Livestream, RTMP, OBS, camera hardware, and signage integrations are future/partner-required.",
     ],
     time: "8:15 AM",
-    title: "GameDay Media Engine",
+    title: "Townstand Media Engine",
     view: "media_engine",
     visualState: "Mock Field 6B camera, score overlay, routing to bar TV, family app, Tournament HQ, and future livestream destination.",
   },
@@ -200,7 +200,7 @@ export const crossroadsPresentationScenes: PresentationScene[] = [
 ];
 
 export const crossroadsFutureVisionItems: FutureVisionItem[] = [
-  item("Scoreboard integration", "Connect GameDay OS score state to physical scoreboards or display overlays.", "equipment", "future integration", "One score source for fields, displays, and operations.", "Families and tournaments see consistent live scores.", true),
+  item("Scoreboard integration", "Connect Townstand score state to physical scoreboards or display overlays.", "equipment", "future integration", "One score source for fields, displays, and operations.", "Families and tournaments see consistent live scores.", true),
   item("PA/audio announcement integration", "Route approved operations announcements to PA/audio zones.", "equipment", "future integration", "Faster venue-wide communications.", "Families hear timely delay, field change, and all-clear messages.", true),
   item("Digital signage", "Send field status, schedules, and alerts to lobby, concession, and field displays.", "venue operations", "foundation ready", "Turns venue displays into real-time operations surfaces.", "Families can orient without finding staff."),
   item("Weather automation", "Connect trusted weather/lightning sources to operations workflows.", "safety", "future integration", "Improves consistency for delay and all-clear decisions.", "Families and teams receive faster, clearer updates.", true),
@@ -216,13 +216,13 @@ export const crossroadsFutureVisionItems: FutureVisionItem[] = [
   item("Parent/family mobile app", "A dedicated family mode for follows, schedules, venue navigation, and alerts.", "family experience", "roadmap", "Deepens direct relationship with visitors.", "Families get a clearer game day companion."),
   item("External CMMS integration", "Connect maintenance requests to approved external work-order and municipal asset systems.", "venue operations", "future integration", "Reduces duplicate maintenance workflows.", "Staff can close the loop faster when vendor approvals exist.", true),
   item("Municipal asset management integration", "Link venue asset health to municipal capital planning and asset records.", "integrations", "partner opportunity", "Supports long-term facility stewardship.", "Families benefit from better-maintained infrastructure.", true),
-  item("Work order sync", "Sync GameDay Venue maintenance status with future CMMS or ticketing systems.", "venue operations", "future integration", "Keeps field, asset, and maintenance status aligned.", "Tournament staff see fewer surprise closures.", true),
+  item("Work order sync", "Sync Townstand Venue maintenance status with future CMMS or ticketing systems.", "venue operations", "future integration", "Keeps field, asset, and maintenance status aligned.", "Tournament staff see fewer surprise closures.", true),
   item("Capital planning", "Use maintenance history, asset criticality, and utilization to inform capital needs.", "intelligence", "roadmap", "Turns operating data into planning evidence.", "Improves reliability over future seasons."),
   item("Sponsorship management", "Manage sponsor inventory across public pages, displays, fields, and scoreboards.", "revenue", "roadmap", "Creates trackable sponsor packages.", "Keeps sponsor messaging cleaner and more relevant."),
   item("Facility rental/reservation tools", "Future tools for batting cages, hospitality areas, field rentals, and premium tournament inventory.", "revenue", "roadmap", "Adds new venue revenue workflows.", "Teams and families can reserve approved spaces more easily."),
-  item("RTSP/NDI/SRT camera ingest", "Bring approved field camera feeds into GameDay Media Engine.", "integrations", "future integration", "Creates one normalized source layer for venue media.", "Families and tournaments can view approved game feeds.", true),
+  item("RTSP/NDI/SRT camera ingest", "Bring approved field camera feeds into Townstand Media Engine.", "integrations", "future integration", "Creates one normalized source layer for venue media.", "Families and tournaments can view approved game feeds.", true),
   item("PTZ control with permissions", "Allow approved operators to control PTZ cameras with scoped permissions.", "equipment", "future integration", "Protects camera control while enabling better production.", "Better game coverage when approved.", true),
-  item("OBS/production system integration", "Connect production switchers and OBS workflows to GameDay channels.", "integrations", "future integration", "Lets venues use existing production tools.", "Cleaner livestream and display experiences.", true),
+  item("OBS/production system integration", "Connect production switchers and OBS workflows to Townstand channels.", "integrations", "future integration", "Lets venues use existing production tools.", "Cleaner livestream and display experiences.", true),
   item("RTMP livestream destinations", "Route approved media sessions to future livestream destinations.", "integrations", "future integration", "Adds managed distribution without replacing streaming platforms.", "Families can watch through approved destinations.", true),
   item("Recording and replay", "Archive approved streams and create replay-ready media sessions.", "family experience", "roadmap", "Builds long-term venue media value.", "Teams can revisit games when policies allow."),
   item("Automated highlight clips", "Use game-state events to suggest future highlight moments.", "intelligence", "roadmap", "Creates sponsor and tournament content opportunities.", "Families get better post-game memories."),

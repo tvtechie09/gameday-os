@@ -32,7 +32,7 @@ export const patriotsDemo = {
   demoDate: "Synthetic Saturday · September 12",
   sourceBoundary: {
     headline: "Connect the systems already in use",
-    body: "GameDay coordinates source-attributed schedules, venue operations and audience updates. It does not replace registration, team communication, scorekeeping, streaming or venue systems.",
+    body: "Townstand coordinates source-attributed schedules, venue operations and audience updates. It does not replace registration, team communication, scorekeeping, streaming or venue systems.",
     integrations: [
       { name: "Schedule", state: "Simulated import", detail: "Read-only sample records" },
       { name: "Scoreboard + clock", state: "Concept adapter", detail: "No device control" },
@@ -62,7 +62,7 @@ const scenarios: Record<PatriotsScenarioKey, PatriotsScenario> = {
     activity: [
       { time: "7:38", label: "Sample schedule snapshot staged", source: "Simulated import" },
       { time: "7:52", label: "Volunteer coverage reviewed", source: "Manual demo entry" },
-      { time: "8:05", label: "Family arrival card prepared", source: "GameDay demo" },
+      { time: "8:05", label: "Family arrival card prepared", source: "Townstand demo" },
     ],
   },
   delay: {
@@ -75,7 +75,7 @@ const scenarios: Record<PatriotsScenarioKey, PatriotsScenario> = {
     coachAction: "Review the proposed 2:00 PM kickoff and keep the synthetic roster grouped until venue staff provides direction.",
     activity: [
       { time: "12:41", label: "Simulated hold entered by game-day lead", source: "Human decision" },
-      { time: "12:43", label: "Two later games identified as affected", source: "GameDay demo" },
+      { time: "12:43", label: "Two later games identified as affected", source: "Townstand demo" },
       { time: "12:46", label: "Audience-specific drafts prepared", source: "Not sent" },
     ],
   },

@@ -254,7 +254,7 @@ export default async function ShowcasePage() {
                 {organization?.logoUrl ? (
                   <Image alt="" className="h-14 w-14 rounded-lg bg-white object-contain p-2" height={56} src={organization.logoUrl} unoptimized width={56} />
                 ) : (
-                  <div className="grid h-14 w-14 place-items-center rounded-lg bg-white/10 text-lg font-black">GD</div>
+                  <div className="grid h-14 w-14 place-items-center rounded-lg bg-white/10 text-lg font-black">TS</div>
                 )}
                 <div>
                   <p className="text-xs font-black uppercase tracking-[0.2em] text-white/55">Client Showcase</p>

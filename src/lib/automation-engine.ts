@@ -306,7 +306,7 @@ export function shouldSkipAutomationRun(workflow: { workflowStatus?: AutomationW
 
 export function describeAutomationAction(action: Pick<AutomationAction, "actionType" | "actionConfig">) {
   const label = action.actionType.replaceAll("_", " ");
-  return `Executed ${label} action inside the GameDay OS automation engine.`;
+  return `Executed ${label} action inside the Townstand automation engine.`;
 }
 
 export const buildAutomationRuleFromTemplate = buildAutomationWorkflowFromTemplate;

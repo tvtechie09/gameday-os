@@ -45,7 +45,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
         <h1 className="mt-1 text-2xl font-black text-[var(--foreground)] sm:text-3xl">Onboard a customer</h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
           A venue said yes, or you need a demo — stand it up here in one step. Creates the organization, the venue, every
-          field (including splits), their devices, and records the package. GameDay staff only; there is no public signup.
+          field (including splits), their devices, and records the package. Townstand staff only; there is no public signup.
         </p>
       </header>
 
