@@ -10,7 +10,7 @@ const worker=fileURLToPath(new URL('./fixtures/gateway-storage-worker.mjs',impor
 const preload=fileURLToPath(new URL('./fixtures/gateway-crash-preload.mjs',import.meta.url));
 function work(path:string,fault?:string){
  const args=fault?['--import',preload,worker]:[worker];
- return spawnSync(process.execPath,args,{env:{TS_LAB_IDENTITY:path,TS_LAB_CRASH:fault??''},encoding:'utf8'});
+ return spawnSync(process.execPath,args,{env:{NODE_ENV:'test',TS_LAB_IDENTITY:path,TS_LAB_CRASH:fault??''},encoding:'utf8'});
 }
 function temp(t:TestContext){
  const root=mkdtempSync(join(tmpdir(),'ts-01i-'));
@@ -50,7 +50,7 @@ test('I03: sync failure fails closed and leaves no final identity or temp file',
 test('I04: concurrent no-overwrite commits; exactly one wins and preserves valid file',async t=>{
  const dir=temp(t),path=join(dir,'identity.json');
  const start=()=>new Promise<number|null>((resolve,reject)=>{
-  const c=spawn(process.execPath,[worker],{env:{TS_LAB_IDENTITY:path},stdio:'ignore'});
+  const c=spawn(process.execPath,[worker],{env:{NODE_ENV:'test',TS_LAB_IDENTITY:path},stdio:'ignore'});
   c.once('error',()=>reject(Error('Worker spawn failed')));c.once('exit',resolve);
  });
  assert.deepEqual((await Promise.all([start(),start()])).sort(),[0,1]);
