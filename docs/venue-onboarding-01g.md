@@ -15,3 +15,5 @@ Health-only first slice. From a published onboarding receipt, an authorized non-
 5. Validate physical power, OS transport/failover, agent restart, real session authorization, abuse/rate limits and any vendor interfaces separately in isolated staging. No gateway enrollment or hosted migrations executed by this development work.
 
 CI: protocol validation, secure file permissions, origin/redirect/token hygiene, retry/backoff, stale health, real disposable PostgreSQL lifecycle and scope test on synthetic priors; strict dependency audit retained. Pilot certification requires physical/offline/transport and browser acceptance. No new packages.
+
+Compatibility fixes on the unmerged stack: explicit onboarding/gateway route guards preserve organization-scoped permissions without opening general venue administration; 01F writes application field_status only, preserving the legacy status column default as the pre-existing provisioning service does. Synthetic SQL fixture models that legacy enum.

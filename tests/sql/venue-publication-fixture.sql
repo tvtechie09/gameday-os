@@ -5,7 +5,7 @@ create role service_role;
 create table public.organizations(id uuid primary key);
 create table public.users(id uuid primary key);
 create table public.venues(id uuid primary key default gen_random_uuid(),organization_id uuid references public.organizations,id_dummy text,name text not null,address text,timezone text not null default 'America/Chicago',status text not null default 'Draft');
-create table public.fields(id uuid primary key,organization_id uuid,venue_id uuid references public.venues,name text not null,sport_type text not null,status text,field_status text);
+create table public.fields(id uuid primary key,organization_id uuid,venue_id uuid references public.venues,name text not null,sport_type text not null,status text not null default 'Ready' check(status in ('Ready','Maintenance','Weather hold')),field_status text);
 create table public.venue_zones(id uuid primary key,organization_id uuid,venue_id uuid references public.venues,name text,zone_type text);
 create table public.venue_assets(id uuid primary key default gen_random_uuid(),organization_id uuid,venue_id uuid references public.venues,field_id uuid references public.fields,asset_name text,asset_type text,asset_category text,manufacturer text,model text,status text,integration_status text);
 create table public.audit_logs(id uuid primary key default gen_random_uuid(),actor_user_id uuid,action text,resource_type text,resource_id uuid,scope_type text,scope_id uuid,metadata jsonb);

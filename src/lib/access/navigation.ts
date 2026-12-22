@@ -43,6 +43,14 @@ export type NavGroup = {
   items: Array<Omit<NavItem, "cap" | "group">>;
 };
 
+// Onboarding is explicitly organization-scoped, unlike general venue settings.
+function canOpenVenueOnboarding(ctx: AccessContext | null): boolean {
+  return Boolean(ctx && !ctx.isImpersonating && (isOrgScoped(ctx) || isPlatformAdmin(ctx)) && hasPermission(ctx,"venue.manage"));
+}
+function canOpenVenueGateway(ctx: AccessContext | null): boolean {
+  return canOpenVenueOnboarding(ctx) && hasPermission(ctx,"venue.field.manage");
+}
+
 export const navItems: NavItem[] = [
   // --- Daily Operations ---
   // One "Today's Operations" slot that resolves by role. Venue operators get the
@@ -190,6 +198,8 @@ export const adminRouteGuards: Array<{ prefix: string; cap: (ctx: AccessContext 
   { prefix: "/admin/sync", cap: isPlatformAdmin },
   { prefix: "/admin/schema-audit", cap: isPlatformAdmin },
   { prefix: "/admin/system-health", cap: isPlatformAdmin },
+  { prefix: "/admin/venues/onboarding/gateway", cap: canOpenVenueGateway },
+  { prefix: "/admin/venues/onboarding", cap: canOpenVenueOnboarding },
   { prefix: "/admin/venues", cap: (ctx) => canManageVenueSettings(ctx) && !isOrgScoped(ctx) },
   { prefix: "/admin/sessions", cap: (ctx) => canManageSchedule(ctx) && !isOrgScoped(ctx) },
   { prefix: "/admin/tournaments", cap: (ctx) => canManageTournaments(ctx) && !isOrgScoped(ctx) },
