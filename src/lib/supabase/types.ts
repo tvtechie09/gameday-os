@@ -3,6 +3,12 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      venue_onboarding_publications: {
+        Row: { organization_id: string; actor_user_id: string; venue_id: string; draft_revision: number; inventory_revision: number; plan_revision: number; field_ids: string[]; public_enabled: boolean; published_at: string };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
       venue_onboarding_automation_plans: {
         Row: { organization_id: string; actor_user_id: string; payload: Json; revision: number; inventory_revision: number; parent_revision: number; updated_at: string };
         Insert: { organization_id: string; actor_user_id: string; payload: Json; revision?: number; inventory_revision: number; parent_revision: number; updated_at?: string };
@@ -2804,6 +2810,9 @@ export type Database = {
     };
     Views: Record<string, never>;
     Functions: {
+      get_onboarded_field_profile: { Args: { p_field: string }; Returns: Array<{ venue_name: string; address: string | null; timezone: string; field_name: string; sport: string }> };
+      publish_onboarded_venue: { Args: { p_org: string; p_actor: string; p_draft_revision: number; p_inventory_revision: number; p_plan_revision: number }; Returns: string };
+      set_onboarded_profile_visibility: { Args: { p_org: string; p_actor: string; p_venue: string; p_enabled: boolean }; Returns: boolean };
       game_engine_apply: {
         Args: {
           p_game_id: string;
