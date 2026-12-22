@@ -1,12 +1,20 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { initialJpDemoState, jpDemoReducer, jpDemoGames, getJpCommandCenter, jpDemoGameId, jpDemoAvailable, jpDestinationAvailable } from "../src/lib/demo/jp-sports.ts";
+import { initialJpDemoState, jpDemoReducer, jpDemoGames, getJpCommandCenter, jpDemoGameId, jpDestinationAvailable } from "../src/lib/demo/jp-sports.ts";
+import { jpDemoAvailable, isJpIsolatedPreview, jpPreviewPathAllowed, jpReviewRef } from "../src/lib/demo/jp-preview-isolation.ts";
 
 test("JP review demo is available only in preview and local development", () => {
   assert.equal(jpDemoAvailable("production","production"), false);
   assert.equal(jpDemoAvailable("production",undefined), false);
   assert.equal(jpDemoAvailable("production","preview"), true);
   assert.equal(jpDemoAvailable("development",undefined), true);
+  assert.equal(jpDemoAvailable("production","preview",jpReviewRef,"1"),true);
+  assert.equal(jpDemoAvailable("production","preview","unrelated-preview","1"),false);
+  assert.equal(isJpIsolatedPreview("preview",jpReviewRef,"1"),true);
+  assert.equal(isJpIsolatedPreview("preview",undefined,"1"),true);
+  assert.equal(isJpIsolatedPreview("production",jpReviewRef,"1"),false);
+  for (const route of ["/", "/admin", "/login", "/dev-login", "/venues/real", "/api/health", "/display/venue/real", "/demo/crossroads/today"]) assert.equal(jpPreviewPathAllowed(route),false,route);
+  for (const route of ["/demo/jp-sports","/demo/jp-sports/","/_next/static/chunks/demo.js"]) assert.equal(jpPreviewPathAllowed(route),true,route);
 });
 test("pending source revision is not distributed before confirmation", () => {
   const initial=initialJpDemoState(), pending=jpDemoReducer(initial,{type:"receive"});

@@ -10,9 +10,6 @@ export const jpDemoGameId = "jp-demo-101";
 const demoVenueId = "jp-demo-venue";
 const timestamp = "2027-04-10T14:00:00Z";
 
-export function jpDemoAvailable(nodeEnv: string | undefined, vercelEnv: string | undefined): boolean {
-  return vercelEnv === "preview" || (nodeEnv === "development" && !vercelEnv);
-}
 
 function field(id: number): Field {
   return { id: `jp-field-${id}`, organizationId: "jp-demo-org", venueId: demoVenueId,
