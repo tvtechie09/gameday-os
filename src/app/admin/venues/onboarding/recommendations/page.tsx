@@ -53,6 +53,7 @@ export default async function RecommendationsPage({searchParams}:{searchParams:P
  })}
  </ul>}
  <p className="mt-6 text-sm">Installed workflows are managed separately in the <Link href="/admin/automations/marketplace" className="font-semibold underline">Automation Marketplace</Link>. No draft approval changes existing workflows, active schedules, devices or alerts.</p>
+ <Link href="/admin/venues/onboarding/publish" className="mt-6 inline-block font-bold underline">Review and publish venue</Link>
  </>}
  </section>;
 }
