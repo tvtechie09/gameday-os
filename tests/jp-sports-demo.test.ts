@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { initialJpDemoState, jpDemoReducer, jpDemoGames, getJpCommandCenter, jpDemoGameId, jpDestinationAvailable } from "../src/lib/demo/jp-sports.ts";
+import { jpSponsorForField, jpSponsorInventoryExamples, jpPackageNames } from "../src/lib/demo/jp-sponsors.ts";
 import { jpDemoAvailable, isJpIsolatedPreview, jpPreviewPathAllowed, jpReviewRef } from "../src/lib/demo/jp-preview-isolation.ts";
 
 test("JP review demo is available only in preview and local development", () => {
@@ -53,4 +54,20 @@ test("verify can be revoked and correction needs another explicit approval", () 
   s=jpDemoReducer(jpDemoReducer(s,{type:"verify",checked:true}),{type:"publish"});
   assert.equal(s.publishedField,2);
   assert.deepEqual(jpDemoReducer(s,{type:"reset"}),initialJpDemoState());
+});
+
+test("JP field and schedule sponsorship follows publication and applies youth-safe policy", () => {
+  let s=initialJpDemoState();
+  const sponsor=() => jpSponsorForField(jpDemoGames(s).find(g=>g.id===jpDemoGameId)!.fieldId);
+  assert.equal(sponsor(),"Sample Sporting Goods Partner");
+  s=jpDemoReducer(s,{type:"receive"});
+  assert.equal(sponsor(),"Sample Sporting Goods Partner");
+  s=jpDemoReducer(jpDemoReducer(s,{type:"verify",checked:true}),{type:"publish"});
+  assert.equal(sponsor(),"Sample Community Bank");
+  assert.equal(jpSponsorForField("jp-field-4",["bank_financial"]),"Sample Tournament Partner");
+  assert.equal(jpSponsorForField("jp-field-4",["bank_financial","retail"]),null);
+  assert.equal(jpSponsorForField("real-field-4"),null);
+  assert.equal(jpSponsorForField("jp-field-7"),null);
+  assert.ok(jpSponsorInventoryExamples.some(p=>p.label.includes("Livestream")));
+  assert.ok(jpPackageNames.includes("Field Sponsor"));
 });
