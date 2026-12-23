@@ -40,7 +40,7 @@ export function heartbeatPayload(identity,transport,uptimeSeconds){
 }
 export async function postGateway(identity,operation,payload,bearer,fetcher=fetch){
  validateIdentity(identity);
- if(!["claim","heartbeat"].includes(operation)||!tokenPattern.test(bearer))throw new Error("Invalid gateway request.");
+ if(!["claim","heartbeat","discovery"].includes(operation)||!tokenPattern.test(bearer))throw new Error("Invalid gateway request.");
  const response=await fetcher(identity.origin+"/api/integrations/gateways/"+operation,{method:"POST",redirect:"error",headers:{"content-type":"application/json",authorization:"Bearer "+bearer},body:JSON.stringify(payload),signal:AbortSignal.timeout(10000)});
  return response.status;
 }

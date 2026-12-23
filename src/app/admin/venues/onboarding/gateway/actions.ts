@@ -1,6 +1,6 @@
 "use server";
 import { revalidatePath } from "next/cache";
-import { startGateway,revokeGateway } from "@/lib/services/onboarding-gateway";
+import { startGateway,revokeGateway,approveGatewayDiscovery } from "@/lib/services/onboarding-gateway";
 const path="/admin/venues/onboarding/gateway";
 export type EnrollmentResult={error?:string;gatewayId?:string;claimCode?:string};
 export async function startGatewayAction(_previous:EnrollmentResult,form:FormData):Promise<EnrollmentResult>{
@@ -17,4 +17,12 @@ export async function revokeGatewayAction(_previous:{error?:string;saved?:boolea
   revalidatePath(path);
   return {saved:true};
  }catch{return {error:"Could not revoke gateway. Check permissions and scope."};}
+}
+
+export async function approveDiscoveryAction(_previous:{error?:string;saved?:boolean},form:FormData){
+ try{
+  await approveGatewayDiscovery({org:String(form.get("org")??""),venueId:String(form.get("venueId")??""),gatewayId:String(form.get("gatewayId")??""),assetId:String(form.get("assetId")??""),confirmed:form.get("confirm")==="yes"});
+  revalidatePath(path);
+  return {saved:true};
+ }catch{return {error:"Discovery unavailable. Check scope, gateway pairing and existing approvals."};}
 }

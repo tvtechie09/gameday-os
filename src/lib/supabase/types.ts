@@ -2810,6 +2810,9 @@ export type Database = {
     };
     Views: Record<string, never>;
     Functions: {
+      approve_gateway_discovery: { Args: { p_org: string; p_actor: string; p_venue: string; p_gateway: string; p_asset: string }; Returns: string | null };
+      gateway_discovery_step: { Args: { p_gateway: string; p_token_hash: string; p_job: string; p_step: string }; Returns: boolean };
+      list_gateway_discovery: { Args: { p_org: string; p_actor: string; p_venue: string }; Returns: Array<{ id: string; gateway_id: string; asset_id: string; state: string; expires_at: string; result: string | null; completed_at: string | null }> };
       start_venue_gateway_enrollment: { Args: { p_org: string; p_actor: string; p_venue: string; p_field: string; p_claim_hash: string }; Returns: string };
       claim_venue_gateway: { Args: { p_gateway: string; p_claim_hash: string; p_token_hash: string }; Returns: boolean };
       heartbeat_venue_gateway: { Args: { p_gateway: string; p_token_hash: string; p_transport: string; p_version: string; p_uptime: number }; Returns: boolean };
