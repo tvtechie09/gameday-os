@@ -14,13 +14,14 @@ async function scope(){
 }
 export async function loadGatewayDashboard(){
  const {db,receipt,args}=await scope();
- const [fields,gateways,candidates]=await Promise.all([
+ const [fields,gateways,candidates,discovery]=await Promise.all([
   db.from("fields").select("id,name").eq("organization_id",args.p_org).eq("venue_id",args.p_venue).in("id",receipt.field_ids).order("name"),
   db.rpc("list_venue_gateways",args),
   db.rpc("list_gateway_inventory_candidates",args),
+  db.rpc("list_gateway_discovery",args),
  ]);
- if(fields.error||gateways.error||candidates.error)throw new Error("Gateway dashboard unavailable.");
- return {org:args.p_org,venueId:args.p_venue,fields:fields.data??[],gateways:(gateways.data??[]).map(g=>({...g,health:gatewayHealth(g.status,g.last_seen_at,g.claim_expires_at)})),candidates:candidates.data??[]};
+ if(fields.error||gateways.error||candidates.error||discovery.error)throw new Error("Gateway dashboard unavailable.");
+ return {org:args.p_org,venueId:args.p_venue,fields:fields.data??[],gateways:(gateways.data??[]).map(g=>({...g,health:gatewayHealth(g.status,g.last_seen_at,g.claim_expires_at)})),candidates:candidates.data??[],discovery:discovery.data??[]};
 }
 export async function startGateway(input:{org:string;venueId:string;fieldId:string;confirmed:boolean}){
  const {db,receipt,args}=await scope();
@@ -36,4 +37,11 @@ export async function revokeGateway(org:string,venueId:string,gatewayId:string){
  if(org!==args.p_org||venueId!==args.p_venue||!gatewayIdPattern.test(gatewayId))throw new Error("Gateway unavailable.");
  const {data,error}=await db.rpc("revoke_venue_gateway",{...args,p_gateway:gatewayId});
  if(error||!data)throw new Error("Gateway unavailable.");
+}
+
+export async function approveGatewayDiscovery(input:{org:string;venueId:string;gatewayId:string;assetId:string;confirmed:boolean}){
+ const {db,args}=await scope();
+ if(!input.confirmed||input.org!==args.p_org||input.venueId!==args.p_venue||!gatewayIdPattern.test(input.gatewayId)||!gatewayIdPattern.test(input.assetId))throw new Error("Confirm authorized equipment.");
+ const {data,error}=await db.rpc("approve_gateway_discovery",{...args,p_gateway:input.gatewayId,p_asset:input.assetId});
+ if(error||!data)throw new Error("Discovery unavailable.");
 }

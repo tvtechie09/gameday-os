@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-// Health-only gateway. No discovery scans, device commands, vendor connections
+// Health gateway plus explicit one-shot TCP connectivity check. No scans, device commands, vendor connections
 // or scoreboard ingestion. The OS owns Ethernet/Wi-Fi/cellular routing.
 import { resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { createIdentity,gatewayOrigin,heartbeatPayload,nextHeartbeatDelay,persistIdentity,postGateway,readIdentity,tokenDigest } from "./lib/gateway-agent.mjs";
+import { runApprovedDiscovery } from "./lib/gateway-discovery.mjs";
 const path=resolve(process.env.TOWNSTAND_GATEWAY_IDENTITY||"./gateway-private/identity.json");
 const transport=process.env.TOWNSTAND_GATEWAY_TRANSPORT||"unknown";
 async function heartbeat(identity){
@@ -48,5 +49,11 @@ async function run(){
 try{
  if(process.argv[2]==="enroll")await enroll();
  else if(process.argv[2]==="run")await run();
- else{console.error("Use enroll or run.");process.exitCode=1;}
+ else if(process.argv[2]==="discover"){
+  let value="";
+  for await(const chunk of process.stdin){value+=chunk.toString("utf8");if(value.length>512)throw new Error("Invalid input.");}
+  if(!await runApprovedDiscovery(readIdentity(path),JSON.parse(value),postGateway))throw new Error("Discovery rejected.");
+  console.log("Connectivity result submitted. Review in Townstand.");
+ }
+ else{console.error("Use enroll, run or discover.");process.exitCode=1;}
 }catch{console.error("Gateway operation failed safely. Check configuration, private identity file, and enrollment status.");process.exitCode=1;}

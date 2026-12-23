@@ -92,3 +92,31 @@ begin
  if exists(select 1 from venue_assets where venue_id=venue and integration_status<>'not_configured') then raise exception 'Gateway activated integration'; end if;
  if exists(select 1 from audit_logs where metadata::text like '%'||secret_hash||'%' or metadata::text like '%'||claim||'%') then raise exception 'Credential audit leak'; end if;
 end $$;
+
+\ir ../../supabase/migrations/20261221000700_gateway_equipment_discovery.sql
+do $$
+declare org uuid:='00000000-0000-4000-8000-000000000002'; actor uuid:='00000000-0000-4000-8000-000000000003'; field uuid:='00000000-0000-4000-8000-000000000007';
+ venue uuid; gateway uuid; asset uuid; job uuid; job2 uuid; h text:=repeat('7',64);
+begin
+ select venue_id into venue from public.venue_onboarding_publications where organization_id=org and actor_user_id=actor;
+ select id into gateway from venue_gateway_enrollments where field_id=field and status='pending';
+ select asset_id into asset from public.list_gateway_inventory_candidates(org,actor,venue) where field_id=field and category='audio';
+ if public.approve_gateway_discovery(org,actor,venue,gateway,asset) is not null then raise exception 'Unpaired gateway approved'; end if;
+ if not public.claim_venue_gateway(gateway,repeat('f',64),h) then raise exception 'Fixture claim failed'; end if;
+ if has_function_privilege('anon','public.gateway_discovery_step(uuid,text,uuid,text)','execute') or has_function_privilege('authenticated','public.approve_gateway_discovery(uuid,uuid,uuid,uuid,uuid)','execute') or has_table_privilege('service_role','public.venue_gateway_discovery','insert') then raise exception 'Discovery grants unsafe'; end if;
+ if public.approve_gateway_discovery('00000000-0000-4000-8000-000000000001',actor,venue,gateway,asset) is not null or public.approve_gateway_discovery(org,actor,venue,gateway,gateway) is not null then raise exception 'Unauthorized approval'; end if;
+ job:=public.approve_gateway_discovery(org,actor,venue,gateway,asset);
+ if job is null or public.approve_gateway_discovery(org,actor,venue,gateway,asset) is not null then raise exception 'Approval uniqueness'; end if;
+ if public.gateway_discovery_step(gateway,h,job,'reachable') or public.gateway_discovery_step(gateway,repeat('8',64),job,'start') then raise exception 'Unapproved result or token accepted'; end if;
+ if not public.gateway_discovery_step(gateway,h,job,'start') or public.gateway_discovery_step(gateway,h,job,'start') then raise exception 'Start replay'; end if;
+ if not public.gateway_discovery_step(gateway,h,job,'reachable') or public.gateway_discovery_step(gateway,h,job,'unreachable') then raise exception 'Result replay'; end if;
+ if not exists(select 1 from public.list_gateway_discovery(org,actor,venue) where id=job and result='reachable') or exists(select 1 from public.list_gateway_discovery('00000000-0000-4000-8000-000000000001',actor,venue)) then raise exception 'Result scope'; end if;
+ job2:=public.approve_gateway_discovery(org,actor,venue,gateway,asset);
+ update public.venue_gateway_discovery set expires_at=clock_timestamp()-interval '1 second' where id=job2;
+ if public.gateway_discovery_step(gateway,h,job2,'start') then raise exception 'Expired approval accepted'; end if;
+ job2:=public.approve_gateway_discovery(org,actor,venue,gateway,asset);
+ if not public.gateway_discovery_step(gateway,h,job2,'start') then raise exception 'Second grant failed'; end if;
+ perform public.revoke_venue_gateway(org,actor,venue,gateway);
+ if public.gateway_discovery_step(gateway,h,job2,'reachable') then raise exception 'Revoked token accepted'; end if;
+ if exists(select 1 from venue_assets where venue_id=venue and integration_status<>'not_configured') then raise exception 'Discovery activated equipment'; end if;
+end $$;
