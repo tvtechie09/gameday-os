@@ -8,7 +8,8 @@
   "git": {
     "deploymentEnabled": {
       "feature/ts-venue-onb-01i": false,
-      "review/ts-venue-onb-01j": false
+      "review/ts-venue-onb-01j": false,
+      "feature/ts-venue-onb-01j": false
     }
   }
 }
