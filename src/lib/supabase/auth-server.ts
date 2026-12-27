@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { assertControlledPilotEnvironment } from "../controlled-pilot";
 import type { Database } from "./types";
 
 // Cookie-bound Supabase client for React Server Components and route handlers.
@@ -8,6 +9,7 @@ import type { Database } from "./types";
 // reflect the current signed-in user server-side. Returns null when Supabase
 // env is not configured so the app still builds/runs without credentials.
 export async function getSupabaseAuthServerClient(): Promise<SupabaseClient<Database> | null> {
+  assertControlledPilotEnvironment();
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!supabaseUrl || !supabaseAnonKey) {

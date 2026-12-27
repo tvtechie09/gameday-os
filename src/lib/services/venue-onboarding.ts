@@ -1,3 +1,4 @@
+import { assertControlledPilotEnvironment,assertControlledPilotActor } from "../controlled-pilot";
 import { getSessionContext } from "@/lib/access/session";
 import { hasPermission, isPlatformAdmin } from "@/lib/access/capabilities";
 import { getCurrentOrganizationScope } from "@/lib/organization-scope";
@@ -7,10 +8,12 @@ import { duplicateVenueCandidates, emptyOnboardingDraft, parseOnboardingDraft, t
 import type { Json } from "@/lib/supabase/types";
 
 export async function authorizeVenueOnboarding() {
+  assertControlledPilotEnvironment();
   const ctx = await getSessionContext();
   if (!ctx || !ctx.userId || ctx.isImpersonating || !hasPermission(ctx, "venue.manage")) throw new Error("Venue onboarding is not available for this session.");
   const organizationId = ctx.scopeType === "organization" ? ctx.scopeId : isPlatformAdmin(ctx) ? await getCurrentOrganizationScope() : null;
   if (!organizationId) throw new Error("Select an organization before starting venue onboarding.");
+  assertControlledPilotActor({organizationId,actorId:ctx.userId,scopeType:ctx.scopeType,isImpersonating:ctx.isImpersonating});
   await requirePermission(ctx.userId, "venue.manage", "organization", organizationId);
   return { organizationId, actorId: ctx.userId };
 }
