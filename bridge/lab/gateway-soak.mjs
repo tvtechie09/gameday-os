@@ -9,14 +9,17 @@ import { fileURLToPath } from "node:url";
 import { performance } from "node:perf_hooks";
 import { setTimeout as sleep } from "node:timers/promises";
 import { createIdentity, persistIdentity, readIdentity, tokenDigest, AGENT_VERSION } from "../lib/gateway-agent.mjs";
+import { cleanCandidate } from "./candidate-context.mjs";
 import { decideSoak, parseSoakDuration, isFaultWindow } from "./soak-metrics.mjs";
 
 const seconds=parseSoakDuration(process.argv.slice(2));
+// Refuse dirty or unversioned runs: the release evidence must bind to a candidate.
+const candidateSha=cleanCandidate();
 const gatewayId="00000000-0000-4000-8000-000000000001";
 const cli=fileURLToPath(new URL("../townstand-gateway.mjs",import.meta.url));
 const root=mkdtempSync(join(tmpdir(),"townstand-soak-"));
 const path=join(root,"identity.json");
-const report={schemaVersion:1,mode:"isolated-loopback",platform:process.platform,node:process.version,agentVersion:AGENT_VERSION,requestedSeconds:seconds,startedAt:new Date().toISOString(),elapsedSeconds:0,attempts:0,successes:0,injectedFailures:0,unexpectedRequests:0,recoveries:0,maxRecoveryMs:0,maxHealthyGapMs:0,maxHeartbeatGapMs:0,lastHeartbeatAgeMs:null,resourceSamples:0,peakRssKiB:0,peakCpuPercent:0,identityBytes:0,identityUnchanged:false,secretOutput:false,exitCode:null,earlyExit:false,interrupted:false};
+const report={schemaVersion:1,candidateSha,candidateUnchanged:false,mode:"isolated-loopback",platform:process.platform,node:process.version,agentVersion:AGENT_VERSION,requestedSeconds:seconds,startedAt:new Date().toISOString(),elapsedSeconds:0,attempts:0,successes:0,injectedFailures:0,unexpectedRequests:0,recoveries:0,maxRecoveryMs:0,maxHealthyGapMs:0,maxHeartbeatGapMs:0,lastHeartbeatAgeMs:null,resourceSamples:0,peakRssKiB:0,peakCpuPercent:0,identityBytes:0,identityUnchanged:false,secretOutput:false,exitCode:null,earlyExit:false,interrupted:false};
 let identity,child,done,server,start,lastSuccess=null,firstFailure=null;
 let outputTail="",cancelled=false;
 const stop=()=>{cancelled=true;};
@@ -93,6 +96,7 @@ finally{
  rmSync(root,{recursive:true,force:true});process.removeListener("SIGINT",stop);process.removeListener("SIGTERM",stop);
 }
 report.finishedAt=new Date().toISOString();
-const outcome=decideSoak(report);
+try{report.candidateUnchanged=cleanCandidate()===candidateSha;}catch{/* Candidate changed or no longer clean. */}
+const outcome=report.candidateUnchanged?decideSoak(report):{passed:false,qualification:"failed",reasons:["Candidate changed during soak."]};
 console.log(JSON.stringify({...report,...outcome},null,2));
 if(!outcome.passed)process.exitCode=1;
