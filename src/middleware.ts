@@ -1,8 +1,11 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+import { assertControlledPilotEnvironment } from "@/lib/controlled-pilot";
+
 export async function middleware(request: NextRequest) {
   if (!request.nextUrl.pathname.startsWith("/admin")) return NextResponse.next({ request });
+  try{assertControlledPilotEnvironment();}catch{return new NextResponse("Controlled pilot unavailable.",{status:503,headers:{"Cache-Control":"no-store"}});}
   // AppFrame performs the capability decision with the fully resolved server
   // session. Always replace this header so a caller cannot spoof another path.
   const requestHeaders = new Headers(request.headers);

@@ -1,9 +1,11 @@
+import { assertGatewayAllowed } from "../controlled-pilot";
 import { getSupabaseAdminClient } from "@/lib/supabase/server";
 import { authorizeVenueOnboarding } from "./venue-onboarding";
 import { requirePermission } from "./identity";
 import { gatewayHealth,gatewayIdPattern,makeGatewayClaim } from "../gateway-enrollment";
 
 async function scope(){
+ assertGatewayAllowed();
  const actor=await authorizeVenueOnboarding();
  await requirePermission(actor.actorId,"venue.field.manage","organization",actor.organizationId);
  const db=getSupabaseAdminClient();

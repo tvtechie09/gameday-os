@@ -3,6 +3,9 @@
 
 // Dev-login (demo users / impersonation-by-dev-login) is a staging/dev
 // break-glass tool. Disabled in production unless explicitly enabled via env.
+import { controlledPilotEnabled } from "../controlled-pilot";
+
 export function isDevLoginEnabled(): boolean {
+  if(controlledPilotEnabled())return false;
   return process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_ENABLE_DEV_LOGIN === "true";
 }

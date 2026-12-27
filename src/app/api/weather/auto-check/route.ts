@@ -1,3 +1,4 @@
+import { controlledPilotEnabled } from "@/lib/controlled-pilot";
 import { NextResponse } from "next/server";
 import { getWeatherProfiles } from "@/lib/services/weather-profiles";
 import { assessStormRisk, executeStormResponse } from "@/lib/services/storm-watch";
@@ -20,6 +21,7 @@ function authorized(request: Request): boolean {
 }
 
 export async function GET(request: Request) {
+  if(controlledPilotEnabled())return NextResponse.json({ok:false,error:"Unavailable."},{status:403,headers:{"cache-control":"no-store"}});
   if (!authorized(request)) {
     return NextResponse.json({ ok: false, error: "Unauthorized." }, { status: 401, headers: { "cache-control": "no-store" } });
   }

@@ -120,3 +120,5 @@ begin
  if public.gateway_discovery_step(gateway,h,job2,'reachable') then raise exception 'Revoked token accepted'; end if;
  if exists(select 1 from venue_assets where venue_id=venue and integration_status<>'not_configured') then raise exception 'Discovery activated equipment'; end if;
 end $$;
+
+\ir software-pilot-rehearsal.sql

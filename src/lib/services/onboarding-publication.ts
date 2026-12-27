@@ -1,3 +1,4 @@
+import { controlledPilotEnabled } from "../controlled-pilot";
 import { getSupabaseAdminClient } from "@/lib/supabase/server";
 import { authorizeVenueOnboarding, loadVenueOnboarding } from "./venue-onboarding";
 import { loadInventory } from "./onboarding-inventory";
@@ -44,7 +45,12 @@ export async function setPublicationVisibility(org:string,venueId:string,enabled
 // visitor data. No session, roster, resource, evidence, or inventory query.
 export async function getPublishedFieldProfile(fieldId:string){
  if(!uuid(fieldId))return null;
- const {data,error}=await getSupabaseAdminClient().rpc("get_onboarded_field_profile",{p_field:fieldId});
+ const db=getSupabaseAdminClient();
+ if(controlledPilotEnabled()){
+  const {data:receipt,error}=await db.from("venue_onboarding_publications").select("field_ids").eq("organization_id",process.env.TOWNSTAND_PILOT_ORG_ID!).eq("actor_user_id",process.env.TOWNSTAND_PILOT_ACTOR_ID!).maybeSingle();
+  if(error||!receipt?.field_ids.includes(fieldId))return null;
+ }
+ const {data,error}=await db.rpc("get_onboarded_field_profile",{p_field:fieldId});
  const field=data?.[0];
  if(error||!field)return null;
  return {venueName:field.venue_name,address:field.address,timezone:field.timezone,fieldName:field.field_name,sport:field.sport};
