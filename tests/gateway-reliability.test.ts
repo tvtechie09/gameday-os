@@ -55,7 +55,7 @@ test("real loopback CLI: lost claim response recovers durable identity; transpor
  t.after(async()=>{server.closeAllConnections();await new Promise<void>(resolve=>server.close(()=>resolve()));rmSync(root,{recursive:true,force:true});});
  const address=server.address();assert.ok(address&&typeof address==="object");const origin="http://127.0.0.1:"+address.port;
  const start=(mode:string,transport:string,override:Record<string,string>={})=>{
-  const child=spawn(process.execPath,[cli,mode],{env:{TOWNSTAND_GATEWAY_URL:origin,TOWNSTAND_GATEWAY_ID:gatewayId,TOWNSTAND_GATEWAY_IDENTITY:path,TOWNSTAND_GATEWAY_TRANSPORT:transport,...override},stdio:["pipe","pipe","pipe"]});
+  const child=spawn(process.execPath,[cli,mode],{env:{NODE_ENV:"test",TOWNSTAND_GATEWAY_URL:origin,TOWNSTAND_GATEWAY_ID:gatewayId,TOWNSTAND_GATEWAY_IDENTITY:path,TOWNSTAND_GATEWAY_TRANSPORT:transport,...override},stdio:["pipe","pipe","pipe"]});
   let output="";child.stdout.on("data",d=>{output+=d;});child.stderr.on("data",d=>{output+=d;});
   child.stdin.on("error",()=>{});child.stdin.end(mode==="enroll"?claim:"");
   const done=new Promise<{code:number|null;output:string}>((resolve,reject)=>{child.once("error",reject);child.once("close",code=>resolve({code,output}));});
