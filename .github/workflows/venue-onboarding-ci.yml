@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:16
+        image: postgres:17
         env:
           POSTGRES_PASSWORD: fixture-only
           POSTGRES_DB: fixture
@@ -81,3 +81,7 @@ jobs:
           )"
           test "$result" = 'FAIL: rpc:publish_onboarded_venue(uuid,uuid,integer,integer,integer)'
           test "$(psql_fixture -f "$check")" = PASS
+      - name: Rehearse authoritative empty-database migration chain
+        env:
+          PGPASSWORD: fixture-only
+        run: bash scripts/rehearse-venue-staging.sh
