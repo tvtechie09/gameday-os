@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:16
+        image: postgres:17
         env:
           POSTGRES_PASSWORD: fixture-only
           POSTGRES_DB: fixture
@@ -40,3 +40,48 @@ jobs:
         env:
           PGPASSWORD: fixture-only
         run: psql -h 127.0.0.1 -U postgres -d fixture -v ON_ERROR_STOP=1 -f tests/sql/venue-publication-fixture.sql
+      - name: Verify staging catalog gate fails closed
+        env:
+          PGPASSWORD: fixture-only
+        run: |
+          set -euo pipefail
+          psql_fixture() { psql -h 127.0.0.1 -U postgres -d fixture -v ON_ERROR_STOP=1 -qAt "$@"; }
+          check=supabase/checks/venue-onboarding-staging-readiness.sql
+          test "$(psql_fixture -f "$check")" = PASS
+          result="$(psql_fixture <<'SQL'
+          begin;
+          grant select (token_hash) on public.venue_gateway_enrollments to service_role;
+          \i supabase/checks/venue-onboarding-staging-readiness.sql
+          rollback;
+          SQL
+          )"
+          test "$result" = 'FAIL: gateway_secret_columns'
+          result="$(psql_fixture <<'SQL'
+          begin;
+          grant select on public.venue_onboarding_drafts to authenticated;
+          \i supabase/checks/venue-onboarding-staging-readiness.sql
+          rollback;
+          SQL
+          )"
+          test "$result" = 'FAIL: private:venue_onboarding_drafts'
+          result="$(psql_fixture <<'SQL'
+          begin;
+          alter table public.venue_onboarding_drafts disable row level security;
+          \i supabase/checks/venue-onboarding-staging-readiness.sql
+          rollback;
+          SQL
+          )"
+          test "$result" = 'FAIL: private:venue_onboarding_drafts'
+          result="$(psql_fixture <<'SQL'
+          begin;
+          grant execute on function public.publish_onboarded_venue(uuid,uuid,integer,integer,integer) to authenticated;
+          \i supabase/checks/venue-onboarding-staging-readiness.sql
+          rollback;
+          SQL
+          )"
+          test "$result" = 'FAIL: rpc:publish_onboarded_venue(uuid,uuid,integer,integer,integer)'
+          test "$(psql_fixture -f "$check")" = PASS
+      - name: Rehearse authoritative empty-database migration chain
+        env:
+          PGPASSWORD: fixture-only
+        run: bash scripts/rehearse-venue-staging.sh
